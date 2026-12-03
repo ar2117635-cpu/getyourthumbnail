@@ -1,74 +1,38 @@
-# GetYourThumbnail — MVP
+# GetYourThumbnail
 
-A deployable Next.js MVP for the GetYourThumbnail project.
+A Next.js App Router creator studio for AI thumbnails, captions, browser image enhancement, vertical 9:16 shorts, AI smart clips, and video transcription.
 
-## What works in this MVP
-- Responsive landing page and thumbnail studio.
-- Video selection in the browser (up to 500 MB; actual limit depends on device/browser memory).
-- Captures a frame from the selected video.
-- Generates two 1280×720 template-based thumbnail concepts in the browser.
-- Edit headline and subheading, then download PNG.
-- Two-per-day demo counter stored in the current browser/device.
-- Optional Supabase email/password authentication.
-- Supabase SQL schema for profiles, projects, and daily usage.
-- Privacy and Terms starter pages.
+## Features
 
-## Important feature boundaries
-This is a functional MVP, not the finished 84+ feature SaaS platform.
-- The current generator uses a frame from the uploaded video plus canvas design templates. It does **not** call a generative AI model.
-- The video is processed locally in the browser; this version does not upload videos to cloud storage.
-- Demo usage limits are stored in localStorage and are not secure/server-enforced.
-- Real user accounts require Supabase environment variables.
-- Payment processing, subscriptions, affiliate commissions, advertiser marketplace, admin controls, 21-language translations, cloud project sync, 4K export and AI model integration are future phases.
-- Privacy and Terms pages are starter templates and must be reviewed before commercial launch.
+- **Thumbnail Studio (`/`):** Extracts 2–6 video frames in the browser, analyzes them via Google Gemini (`gemini-3.5-flash-lite` on `/api/analyze`), and generates multi-aspect thumbnails (`16:9`, `9:16`, `1:1`, `4:5`, `4:3`) via Cloudflare Workers AI (`/api/generate-image`).
+- **AI Caption Studio (`/`):** Chunked same-origin upload proxy (`/api/captions/upload-session` -> `/api/captions/upload-chunk`) bypassing browser CORS while staying within Vercel's 4.5 MB payload cap, generating editable `.srt` and `.vtt` subtitles via `/api/captions` (`gemini-3.8-flash`).
+- **Video to Shorts (`/shorts`):** Browser-only single-thread FFmpeg.wasm (`@ffmpeg/core@0.12.9`) 1–60s trimming and 9:16 Center Crop / Blurred Background MP4 conversion with `ffprobe` + HTML5 playback verification.
+- **AI Smart Clips (`/smart-clips`):** Token-bound shared Gemini file analysis (`/api/smart-clips`), editable start/end timestamps, AI engagement estimates, and browser FFmpeg MP4 clip export.
+- **Video to Transcript (`/transcript`):** Token-bound shared Gemini transcription (`/api/transcript`) with a 20-minute (1,200s) MVP cap, optional timestamps, generic speaker labels (`Speaker 1`, `Speaker 2`), summary/topics, `MAX_TOKENS` incomplete warnings, and `.txt` / `.json` / `.srt` / `.vtt` exports.
+- **Browser Image Enhancer (`/enhancer`):** Real-ESRGAN ONNX (`onnxruntime-web@1.31.1`) client upscaling (`2x`/`4x`), pixel-level adjustments, and optional `/api/enhance-image` cloud fallback.
 
-## Run locally
-1. Install Node.js 20 or later on a computer.
-2. Extract this ZIP.
-3. Open a terminal in the project folder.
-4. Run `npm install`.
-5. Copy `.env.example` to `.env.local`.
-6. Add Supabase values if you want real accounts. Without them, the studio still works in local demo mode.
-7. Run `npm run dev`.
-8. Open `http://localhost:3000`.
+## Platform & MVP Limits
 
-## Supabase setup (optional for this MVP)
-1. Create a free project at https://supabase.com.
-2. Open Project Settings → API.
-3. Copy Project URL and anon/public key into `.env.local`:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-4. Open SQL Editor and run `supabase/schema.sql`.
-5. In Authentication → Providers, enable Email.
-6. Add your deployed website URL to Authentication → URL Configuration.
+- **Gemini Inline vs Files API:** Official Gemini API inline payload limit is 100 MB; Gemini Files API supports up to 2 GB per file (20 GB project storage, 48-hour retention). Vercel Serverless Functions enforce a 4.5 MB HTTP request/response cap (chunked uploads use 3 MiB chunks via `/api/captions/upload-chunk`).
+- **Upload Cap vs Processing:** `/api/captions/upload-session` enforces a 300 MB upload ceiling; upload success does not guarantee AI completion under Gemini Free Tier rate/token limits.
+- **Transcript Duration:** Enforces a 20-minute (1,200s) cap in UI and `/api/transcript` (relies on client-declared `videoDuration`; not tamper-proof server media probing).
+- **Vercel Execution:** Fluid Compute Hobby allows up to 300s (`maxDuration`), while legacy/non-Fluid setups have tighter limits — verify your target deployment configuration.
 
-Never put a Supabase service-role key in frontend environment variables.
+## Setup & Run Locally
 
-## Deploy to Vercel
-1. Create a GitHub account and sign in.
-2. Create a new repository, e.g. `getyourthumbnail-mvp`.
-3. Upload the extracted project files to the repository (keep folder structure).
-4. Sign in at https://vercel.com using GitHub.
-5. Select **Add New → Project**, import `getyourthumbnail-mvp`.
-6. Framework should be detected as Next.js. Keep the default build command.
-7. If using Supabase, add the two `NEXT_PUBLIC_...` environment variables in Vercel → Project Settings → Environment Variables.
-8. Click Deploy. Wait for the deployment to finish.
-9. Open the generated `*.vercel.app` URL.
-10. If Supabase auth is enabled, add that exact URL to Supabase Authentication → URL Configuration.
-
-## Deploy from Android
-The easiest route is browser-based:
-1. Extract the ZIP using your phone's Files app.
-2. Open GitHub in Chrome and create a repository.
-3. Upload the files while preserving folders. If GitHub's mobile upload is difficult, use GitHub's web editor or a computer.
-4. Open Vercel in Chrome, sign in with GitHub, import the repository and deploy.
-5. Configure Supabase environment variables in Vercel if you created a Supabase project.
-
-A public Vercel URL is available after a successful deployment. A custom domain such as getyourthumbnail.ai is separate and requires domain ownership/configuration.
-
-## Before inviting real customers
-- Add server-side generation quotas and abuse protection.
-- Add secure cloud storage and project ownership.
-- Add a real AI provider/model and moderation.
-- Complete legal/privacy review and data-retention rules.
-- Add monitoring, backups, rate limiting and production security tests.
+1. Install **Node.js 20+**.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Copy `.env.example` to `.env.local` and configure keys:
+   - `GEMINI_API_KEY` (Required for Gemini AI features)
+   - `GEMINI_FILE_TOKEN_SECRET` (Recommended for HMAC token signing across API key rotations)
+   - `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (Required for `/api/generate-image` and `/api/enhance-image`)
+   - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Optional)
+4. Verify and run:
+   ```bash
+   npm run typecheck
+   npm run build
+   npm run dev
+   ```

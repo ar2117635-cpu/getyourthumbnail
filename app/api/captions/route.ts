@@ -1,5 +1,13 @@
 
 import { NextRequest, NextResponse } from "next/server";
+import {
+  deleteGeminiFile,
+  parseUpstreamJson,
+  readJsonBody,
+  stripJsonCodeFences,
+} from "@/lib/apiHelpers";
+import { verifyFileToken } from "@/lib/geminiFileAuth";
+import { ensureGeminiFileActive } from "@/lib/geminiFiles";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -18,25 +26,35 @@ async function generateWithRetry(
   const maxAttempts = 3;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body: JSON.stringify(payload),
-      cache: "no-store",
-    });
-
-    const responseText = await response.text();
-
-    let result: any;
+    let response: Response;
+    let responseText = "";
 
     try {
-      result = responseText ? JSON.parse(responseText) : {};
-    } catch {
-      result = {};
+      response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify(payload),
+        cache: "no-store",
+        signal: AbortSignal.timeout(50000),
+      });
+
+      responseText = await response.text();
+    } catch (error) {
+      if (attempt === maxAttempts) {
+        throw new Error(
+          error instanceof Error
+            ? `Gemini connection timed out or failed: ${error.message}`
+            : "Gemini connection failed."
+        );
+      }
+      await sleep(attempt * 1500);
+      continue;
     }
+
+    const result: any = parseUpstreamJson(responseText) ?? {};
 
     if (response.ok) {
       return result;
@@ -71,73 +89,67 @@ async function generateWithRetry(
 
 export async function POST(request: NextRequest) {
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
-
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "GEMINI_API_KEY is missing." },
-        { status: 500 }
-      );
+    const parsedBody = await readJsonBody(request);
+    if (!parsedBody.ok) {
+      return parsedBody.response;
     }
 
-    const body = await request.json();
+    const body = parsedBody.data;
 
     const fileName =
-      typeof body.fileName === "string" ? body.fileName : "";
+      typeof body.fileName === "string" ? body.fileName.trim() : "";
 
     const language =
-      typeof body.language === "string" ? body.language : "Hindi";
+      typeof body.language === "string" && body.language.trim()
+        ? body.language.trim()
+        : "Hindi";
 
     if (!/^files\/[a-z0-9-]+$/i.test(fileName)) {
       return NextResponse.json(
-        { error: "Invalid Gemini file name." },
+        { success: false, error: "Invalid Gemini file name." },
         { status: 400 }
       );
     }
 
-   
-    // Check Gemini video processing status without blocking the function.
-    const fileResponse = await fetch(
-      `${BASE_URL}/${fileName}`,
-      {
-        headers: {
-          "x-goog-api-key": apiKey,
-        },
-        cache: "no-store",
+    const retainFile = body.retainFile === true;
+    const hasFileToken = body.fileToken !== undefined;
+
+    if (hasFileToken) {
+      const verifiedToken = verifyFileToken(body.fileToken, fileName);
+      if (!verifiedToken.ok) {
+        return NextResponse.json(
+          { success: false, error: verifiedToken.error },
+          { status: verifiedToken.status }
+        );
       }
-    );
+    }
 
-    if (!fileResponse.ok) {
-      const errorText = await fileResponse.text();
+    const apiKey = process.env.GEMINI_API_KEY;
 
+    if (!apiKey) {
       return NextResponse.json(
-        {
-          error: `Gemini file check failed: ${errorText.slice(0, 500)}`,
-        },
-        { status: fileResponse.status }
+        { success: false, error: "GEMINI_API_KEY is missing." },
+        { status: 500 }
       );
     }
 
-    const fileData = await fileResponse.json();
-
-    if (fileData.state === "FAILED") {
-      throw new Error("Gemini could not process this video.");
-    }
-
-    if (fileData.state !== "ACTIVE") {
+    // Verify Gemini file state cleanly without guessing or treating missing/unknown as ACTIVE
+    const activeCheck = await ensureGeminiFileActive(fileName, apiKey);
+    if (!activeCheck.ok) {
       return NextResponse.json(
         {
-          error: "Video is still processing. Please wait.",
-          retryAfterSeconds: 3,
+          success: false,
+          fileName,
+          status: activeCheck.state || "ERROR",
+          state: activeCheck.state || "ERROR",
+          retryAfterSeconds: activeCheck.retryAfterSeconds,
+          error: activeCheck.error,
         },
-        { status: 503 }
+        { status: activeCheck.status }
       );
     }
 
-
-    if (!fileData?.uri || !fileData?.mimeType) {
-      throw new Error("Gemini video file information is missing.");
-    }
+    const fileData = activeCheck.file;
 
     const prompt = `
 You are an expert video transcription and subtitle generator.
@@ -188,11 +200,14 @@ Rules:
         generationConfig: {
           responseMimeType: "application/json",
           temperature: 0.2,
+          maxOutputTokens: 8192,
         },
       }
     );
 
-    const output = result.candidates?.[0]?.content?.parts
+    const candidate = result.candidates?.[0];
+    const finishReason = String(candidate?.finishReason || "");
+    const output = candidate?.content?.parts
       ?.map((part: any) => part.text || "")
       .join("")
       .trim();
@@ -205,29 +220,50 @@ Rules:
       );
     }
 
-    const parsed = JSON.parse(output);
+    const parsed = parseUpstreamJson<{ captions?: unknown }>(
+      stripJsonCodeFences(output)
+    );
 
-    if (!Array.isArray(parsed.captions)) {
-      throw new Error("Invalid captions format returned by Gemini.");
+    if (!parsed || !Array.isArray(parsed.captions)) {
+      throw new Error(
+        finishReason === "MAX_TOKENS"
+          ? "Caption output exceeded token limits and was truncated. Try a shorter video."
+          : "Invalid captions format returned by Gemini."
+      );
     }
 
     const captions = parsed.captions
       .filter(
         (item: any) =>
+          item &&
           typeof item.start === "number" &&
           typeof item.end === "number" &&
+          Number.isFinite(item.start) &&
+          Number.isFinite(item.end) &&
+          item.start >= 0 &&
           typeof item.text === "string" &&
+          item.text.trim().length > 0 &&
           item.end > item.start
       )
       .map((item: any) => ({
         start: item.start,
         end: item.end,
-        text: item.text,
+        text: item.text.trim(),
       }));
+
+    // Never auto-delete token-bound shared files when retainFile is true
+    if (!(retainFile && hasFileToken)) {
+      await deleteGeminiFile(fileName, apiKey);
+    }
 
     return NextResponse.json({
       success: true,
       captions,
+      incomplete:
+        finishReason === "MAX_TOKENS" ||
+        finishReason === "RECITATION" ||
+        finishReason === "SAFETY",
+      finishReason: finishReason || undefined,
     });
   } catch (error) {
     console.error("Caption generation error:", error);
@@ -242,6 +278,7 @@ Rules:
 
     return NextResponse.json(
       {
+        success: false,
         error:
           error instanceof Error
             ? error.message

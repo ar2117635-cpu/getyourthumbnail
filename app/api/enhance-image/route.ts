@@ -1,32 +1,20 @@
 
 import { NextResponse } from "next/server";
+import { parseUpstreamJson, readJsonBody } from "@/lib/apiHelpers";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
   try {
-    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
-    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
-
-    if (!accountId || !apiToken) {
-  const missing = [];
-
-  if (!accountId) missing.push("CLOUDFLARE_ACCOUNT_ID");
-  if (!apiToken) missing.push("CLOUDFLARE_API_TOKEN");
-
-  return NextResponse.json(
-    {
-      error: "Missing environment variables",
-      missing,
-    },
-    { status: 500 }
-  );
+    const parsedBody = await readJsonBody(request);
+    if (!parsedBody.ok) {
+      return parsedBody.response;
     }
 
-    const body = await request.json();
+    const body = parsedBody.data;
 
-    const imageData = String(body.image || "");
+    const imageData = typeof body.image === "string" ? body.image : "";
     const strength = Math.min(
       0.5,
       Math.max(0.1, Number(body.strength) || 0.25)
@@ -34,16 +22,16 @@ export async function POST(request: Request) {
 
     if (!imageData.startsWith("data:image/")) {
       return NextResponse.json(
-        { error: "Please upload a valid image." },
+        { success: false, error: "Please upload a valid image." },
         { status: 400 }
       );
     }
 
     const parts = imageData.split(",");
 
-    if (parts.length !== 2) {
+    if (parts.length !== 2 || !parts[1]) {
       return NextResponse.json(
-        { error: "Invalid image format." },
+        { success: false, error: "Invalid image format." },
         { status: 400 }
       );
     }
@@ -52,8 +40,30 @@ export async function POST(request: Request) {
 
     if (imageBase64.length > 7_000_000) {
       return NextResponse.json(
-        { error: "Image is too large. Please use an image under 5 MB." },
+        {
+          success: false,
+          error: "Image is too large. Please use an image under 5 MB.",
+        },
         { status: 413 }
+      );
+    }
+
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+
+    if (!accountId || !apiToken) {
+      const missing = [];
+
+      if (!accountId) missing.push("CLOUDFLARE_ACCOUNT_ID");
+      if (!apiToken) missing.push("CLOUDFLARE_API_TOKEN");
+
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Missing environment variables",
+          missing,
+        },
+        { status: 500 }
       );
     }
 
@@ -89,6 +99,7 @@ export async function POST(request: Request) {
 
       return NextResponse.json(
         {
+          success: false,
           error: `Cloudflare AI returned ${response.status}`,
           details: errorText.slice(0, 1000),
         },
@@ -99,8 +110,9 @@ export async function POST(request: Request) {
     let imageUrl = "";
 
     if (contentType.includes("application/json")) {
-      const data = await response.json();
-      const resultImage = data.result?.image;
+      const raw = await response.text();
+      const data = parseUpstreamJson<{ result?: { image?: unknown } }>(raw);
+      const resultImage = data?.result?.image;
 
       if (typeof resultImage !== "string" || !resultImage) {
         throw new Error("AI did not return an enhanced image.");
@@ -130,6 +142,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       {
+        success: false,
         error:
           error instanceof Error
             ? error.message

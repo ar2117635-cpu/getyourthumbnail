@@ -1,5 +1,6 @@
 
 import { NextResponse } from "next/server";
+import { parseUpstreamJson, readJsonBody } from "@/lib/apiHelpers";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -67,24 +68,20 @@ function getImageDimensions(base64: string) {
 
 export async function POST(request: Request) {
   try {
-    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
-    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
-
-    if (!accountId || !apiToken) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Cloudflare Account ID or API Token is missing.",
-        },
-        { status: 500 }
-      );
+    const parsedBody = await readJsonBody(request);
+    if (!parsedBody.ok) {
+      return parsedBody.response;
     }
 
-    const body = await request.json();
+    const body = parsedBody.data;
 
-    const prompt = String(body.prompt || "").trim();
-    const description = String(body.description || "").trim();
-    const aspectRatio = String(body.aspectRatio || "16:9");
+    const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
+    const description =
+      typeof body.description === "string" ? body.description.trim() : "";
+    const aspectRatio =
+      typeof body.aspectRatio === "string" && body.aspectRatio.trim()
+        ? body.aspectRatio.trim()
+        : "16:9";
 
     if (!prompt && !description) {
       return NextResponse.json(
@@ -99,6 +96,19 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { success: false, error: "Invalid image format selected." },
         { status: 400 }
+      );
+    }
+
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+
+    if (!accountId || !apiToken) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Cloudflare Account ID or API Token is missing.",
+        },
+        { status: 500 }
       );
     }
 
@@ -134,16 +144,22 @@ No watermark. No collage.
     });
 
     // Response ko yahin read karna zaroori hai.
-    const data = await response.json();
+    const rawText = await response.text();
+    const data = parseUpstreamJson<{
+      success?: boolean;
+      errors?: unknown;
+      messages?: unknown;
+      result?: { image?: unknown };
+    }>(rawText);
 
-    if (!response.ok || !data.success) {
-      console.error("Cloudflare API error:", data);
+    if (!response.ok || !data?.success) {
+      console.error("Cloudflare API error:", response.status, data || rawText.slice(0, 500));
 
       return NextResponse.json(
         {
           success: false,
           error: `Cloudflare AI returned ${response.status}`,
-          details: data.errors || data.messages || data,
+          details: data?.errors || data?.messages || data || rawText.slice(0, 500),
         },
         { status: 502 }
       );

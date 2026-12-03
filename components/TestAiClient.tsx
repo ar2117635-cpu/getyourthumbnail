@@ -21,7 +21,15 @@ export default function TestAI() {
         body: JSON.stringify({ description })
       });
 
-      const data = await response.json();
+      const raw = await response.text();
+
+let data;
+
+try {
+  data = JSON.parse(raw);
+} catch {
+  throw new Error("Server response: " + raw.slice(0, 1000));
+}
 
       if (!response.ok) {
         throw new Error(data.error || "AI request failed");
@@ -30,7 +38,9 @@ export default function TestAI() {
       setResult(JSON.stringify(data, null, 2));
     } catch (error) {
       setResult(
-        error instanceof Error ? error.message : "Something went wrong"
+        error instanceof Error
+          ? error.message
+          : "Something went wrong"
       );
     } finally {
       setLoading(false);
@@ -46,8 +56,12 @@ export default function TestAI() {
       fontFamily: "Arial"
     }}>
       <div style={{ maxWidth: 650, margin: "auto" }}>
-        <h1>GetYourThumbnail AI Test</h1>
-        <p>Enter your video description to generate 4 thumbnail concepts.</p>
+        <h1>GetYourThumbnail AI Studio</h1>
+
+        <p>
+          Enter your video description and generate
+          4 AI thumbnail concepts.
+        </p>
 
         <textarea
           value={description}
@@ -60,7 +74,8 @@ export default function TestAI() {
             borderRadius: 10,
             background: "#19192a",
             color: "white",
-            border: "1px solid #555"
+            border: "1px solid #555",
+            boxSizing: "border-box"
           }}
         />
 
@@ -74,7 +89,8 @@ export default function TestAI() {
             background: "#7655ff",
             color: "white",
             border: 0,
-            fontWeight: "bold"
+            fontWeight: "bold",
+            cursor: "pointer"
           }}
         >
           {loading ? "Analyzing..." : "Generate AI Concepts"}
