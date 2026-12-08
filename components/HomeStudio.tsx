@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { HOME_FAQS } from "@/lib/homeFaqs";
 import {
   buildLocalFileSignature,
   resolveVideoMimeType,
@@ -98,6 +99,16 @@ export default function Home() {
     fileToken?: string;
     fileSig: string;
   } | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const tool = new URLSearchParams(window.location.search).get("tool");
+    if (tool === "thumbnail") {
+      setActive("Thumbnail Studio");
+    } else if (tool === "captions") {
+      setActive("AI Caption Studio");
+    }
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -793,6 +804,11 @@ export default function Home() {
           Video to Transcript
         </Link>
 
+        <Link className="nav-item" href="/learn">
+          <span>☰</span>
+          Creator Guides
+        </Link>
+
         <p className="nav-label">YOUR LIBRARY</p>
 
         {["My Projects", "Download History", "Favorites"].map((item) => (
@@ -840,20 +856,30 @@ export default function Home() {
           <div className="page">
             <section className="hero">
               <div>
-                <span className="eyebrow">YOUR CREATIVE COMMAND CENTER</span>
+                <span className="eyebrow">FREE AI THUMBNAIL GENERATOR</span>
                 <h1>
-                  Make something
+                  Free AI Thumbnail
                   <br />
-                  <em>extraordinary.</em>
+                  <em>Generator.</em>
                 </h1>
-                <p>Your ideas deserve content that gets noticed.</p>
+                <p>
+                  Sample frames from your MP4, MOV, or WEBM video right in your
+                  browser, generate 4 tailored AI thumbnail concepts, customize
+                  16:9, 9:16, or 1:1 artwork, and download PNGs free—no signup
+                  required.
+                </p>
 
-                <button
-                  className="primary hero-button"
-                  onClick={() => setActive("Thumbnail Studio")}
-                >
-                  ✦ Create a thumbnail →
-                </button>
+                <div className="hero-actions">
+                  <button
+                    className="primary hero-button"
+                    onClick={() => setActive("Thumbnail Studio")}
+                  >
+                    ✦ Open AI Thumbnail Generator →
+                  </button>
+                  <Link className="secondary hero-link" href="/learn">
+                    Thumbnail Guides →
+                  </Link>
+                </div>
               </div>
 
               <div className="hero-art">
@@ -867,30 +893,30 @@ export default function Home() {
             <div className="stats">
               <div className="stat">
                 <span>✦</span>
-                <small>AI TOOLS</small>
-                <strong>03</strong>
-                <p>Creative workspaces</p>
+                <small>CREATOR SUITE</small>
+                <strong>06</strong>
+                <p>Free AI &amp; video tools</p>
               </div>
 
               <div className="stat">
                 <span>CC</span>
-                <small>CAPTION STUDIO</small>
-                <strong>Ready</strong>
-                <p>Automatic subtitles</p>
+                <small>THUMBNAIL FORMATS</small>
+                <strong>16:9 · 9:16</strong>
+                <p>PNG output &amp; 1:1 square</p>
               </div>
 
               <div className="stat">
                 <span>◈</span>
                 <small>IMAGE ENHANCER</small>
-                <strong>Ready</strong>
-                <p>Browser-based enhancement</p>
+                <strong>2x · 4x</strong>
+                <p>Browser Real-ESRGAN upscaler</p>
               </div>
 
               <div className="stat">
                 <span>◉</span>
                 <small>WORKSPACE</small>
                 <strong className="active-text">Active</strong>
-                <p>Ready to create</p>
+                <p>Zero paid subscription</p>
               </div>
             </div>
 
@@ -967,39 +993,80 @@ export default function Home() {
             </div>
 
             <section className="seo-section">
-              <span className="eyebrow">GETYOURTHUMBNAIL</span>
-              <h2>AI tools for your creator workflow</h2>
+              <span className="eyebrow">HOW IT WORKS &amp; SUPPORTED FORMATS</span>
+              <h2>Free AI Thumbnail Generator for YouTube, Gaming &amp; Short-Form Creators</h2>
               <p>
-                GetYourThumbnail brings video-based thumbnail ideas, AI-assisted
-                image creation, subtitle transcription and image enhancement
-                into one simple creator workspace. Upload content you have the
-                right to use, review AI results, and download your outputs.
+                GetYourThumbnail combines privacy-first browser video frame
+                sampling with AI concept generation, PNG thumbnail rendering,
+                image upscaling, subtitles, 9:16 vertical clipping, and video
+                transcription inside one free creative suite.
               </p>
 
               <div className="seo-grid">
                 <article>
-                  <h3>AI Thumbnail Concepts</h3>
+                  <h3>1. Sample Video or Describe</h3>
                   <p>
-                    Analyze selected video frames and explore creative
-                    thumbnail directions.
+                    Drop an MP4, MOV, or WEBM file to sample key frames locally
+                    in your browser, or type a video topic description directly
+                    with zero full-video upload required for thumbnails.
                   </p>
                 </article>
 
                 <article>
-                  <h3>Subtitle Export</h3>
+                  <h3>2. Get 4 AI Thumbnail Concepts</h3>
                   <p>
-                    Generate speech captions and export SRT or VTT subtitle
-                    files.
+                    Receive four distinct visual directions—Action, Emotional
+                    Close-Up, Mystery, and Cinematic Poster—complete with short
+                    headlines, mood cues, and color styling.
                   </p>
                 </article>
 
                 <article>
-                  <h3>Image Enhancement</h3>
+                  <h3>3. Generate &amp; Download PNGs</h3>
                   <p>
-                    Open the image enhancer to process supported images on your
-                    device.
+                    Select your favorite concept or edit the visual prompt, pick
+                    16:9 (YouTube), 9:16 (Shorts), or 1:1 aspect ratio, generate
+                    custom artwork, and download PNGs free.
                   </p>
                 </article>
+              </div>
+
+              <h2 style={{ marginTop: 28 }}>Dedicated Thumbnail Workflows &amp; Guides</h2>
+              <div className="seo-links-grid">
+                <Link href="/free-ai-thumbnail-generator" className="seo-link-card">
+                  <strong>Free AI Thumbnail Generator</strong>
+                  <span>No signup or watermark PNG thumbnail creation online</span>
+                </Link>
+                <Link href="/ai-youtube-thumbnail-maker" className="seo-link-card">
+                  <strong>AI YouTube Thumbnail Maker</strong>
+                  <span>16:9 widescreen concepts for browse &amp; search feeds</span>
+                </Link>
+                <Link href="/gaming-thumbnail-maker" className="seo-link-card">
+                  <strong>Gaming Thumbnail Maker</strong>
+                  <span>Extract clutch frames &amp; craft high-contrast scenes</span>
+                </Link>
+                <Link href="/video-to-thumbnail-generator" className="seo-link-card">
+                  <strong>Video to Thumbnail Generator</strong>
+                  <span>Local browser MP4/MOV/WEBM frame sampler + AI</span>
+                </Link>
+                <Link href="/free-youtube-thumbnail-maker" className="seo-link-card">
+                  <strong>Free YouTube Thumbnail Maker</strong>
+                  <span>Complete creator toolkit with 2x/4x enhancer &amp; captions</span>
+                </Link>
+                <Link href="/learn" className="seo-link-card">
+                  <strong>Creator Guides &amp; Playbooks</strong>
+                  <span>Thumbnail sizing, AI workflows, gaming &amp; CTR tips</span>
+                </Link>
+              </div>
+
+              <h2 style={{ marginTop: 28 }}>Frequently Asked Questions</h2>
+              <div className="faq-list">
+                {HOME_FAQS.map((faq) => (
+                  <article key={faq.question} className="faq-item">
+                    <h3>{faq.question}</h3>
+                    <p>{faq.answer}</p>
+                  </article>
+                ))}
               </div>
             </section>
           </div>
@@ -1372,10 +1439,16 @@ export default function Home() {
         <footer className="footer">
           <span>© 2026 GetYourThumbnail</span>
           <nav className="footer-links" aria-label="Footer navigation">
+            <Link href="/free-ai-thumbnail-generator">Free AI Thumbnail</Link>
+            <Link href="/ai-youtube-thumbnail-maker">YouTube Maker</Link>
+            <Link href="/gaming-thumbnail-maker">Gaming Maker</Link>
+            <Link href="/video-to-thumbnail-generator">Video to Thumbnail</Link>
+            <Link href="/free-youtube-thumbnail-maker">Free YouTube Maker</Link>
             <Link href="/enhancer">Enhancer</Link>
             <Link href="/shorts">Shorts</Link>
             <Link href="/smart-clips">Smart Clips</Link>
             <Link href="/transcript">Transcript</Link>
+            <Link href="/learn">Guides</Link>
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/privacy-policy">Privacy Policy</Link>
@@ -1642,8 +1715,23 @@ export default function Home() {
           cursor: not-allowed;
         }
 
-        .hero-button {
+        .hero-actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 10px;
           margin-top: 14px;
+        }
+
+        .hero-button {
+          margin-top: 0;
+        }
+
+        .hero-link {
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          font-weight: 600;
         }
 
         .hero-art {
@@ -1852,6 +1940,67 @@ export default function Home() {
 
         .seo-grid h3 {
           font-size: 13px;
+        }
+
+        .seo-links-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+          margin-top: 12px;
+        }
+
+        .seo-link-card {
+          display: block;
+          padding: 14px;
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          background: var(--panel2);
+          text-decoration: none;
+          color: var(--text);
+          transition: 0.2s;
+        }
+
+        .seo-link-card:hover {
+          border-color: #9a65e8;
+        }
+
+        .seo-link-card strong {
+          display: block;
+          font-size: 13px;
+          margin-bottom: 4px;
+        }
+
+        .seo-link-card span {
+          display: block;
+          font-size: 11px;
+          color: var(--muted);
+          line-height: 1.5;
+        }
+
+        .faq-list {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 14px;
+          margin-top: 12px;
+        }
+
+        .faq-item {
+          padding: 14px;
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          background: var(--panel2);
+        }
+
+        .faq-item h3 {
+          font-size: 13px;
+          margin: 0 0 6px;
+        }
+
+        .faq-item p {
+          margin: 0;
+          color: var(--muted);
+          font-size: 12px;
+          line-height: 1.6;
         }
 
         .heading {
@@ -2259,7 +2408,9 @@ export default function Home() {
           }
 
           .tools,
-          .seo-grid {
+          .seo-grid,
+          .seo-links-grid,
+          .faq-list {
             grid-template-columns: 1fr;
           }
 
