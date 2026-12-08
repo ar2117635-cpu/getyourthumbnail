@@ -789,6 +789,11 @@ export default function Home() {
           </button>
         ))}
 
+        <Link className="nav-item" href="/logo-maker">
+          <span>◆</span>
+          AI Logo Maker
+        </Link>
+
         <Link className="nav-item" href="/shorts">
           <span>▶</span>
           Video to Shorts
@@ -894,7 +899,7 @@ export default function Home() {
               <div className="stat">
                 <span>✦</span>
                 <small>CREATOR SUITE</small>
-                <strong>06</strong>
+                <strong>07</strong>
                 <p>Free AI &amp; video tools</p>
               </div>
 
@@ -989,6 +994,15 @@ export default function Home() {
                   or VTT files.
                 </p>
                 <b>Open transcript studio →</b>
+              </Link>
+
+              <Link className="tool" href="/logo-maker">
+                <span className="tool-icon purple">◆</span>
+                <h3>AI Logo Maker</h3>
+                <p>
+                  Create custom AI logos for channels &amp; brands with 1 Free Preview ($0) and USD packages.
+                </p>
+                <b>Open logo maker →</b>
               </Link>
             </div>
 
@@ -1473,6 +1487,7 @@ export default function Home() {
             <Link href="/video-to-thumbnail-generator">Video to Thumbnail</Link>
             <Link href="/free-youtube-thumbnail-maker">Free YouTube Maker</Link>
             <Link href="/enhancer">Enhancer</Link>
+            <Link href="/logo-maker">AI Logo Maker</Link>
             <Link href="/shorts">Shorts</Link>
             <Link href="/smart-clips">Smart Clips</Link>
             <Link href="/transcript">Transcript</Link>

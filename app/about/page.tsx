@@ -45,6 +45,9 @@ export default function AboutPage() {
           <Link href="/enhancer">AI Image Enhancer (Real-ESRGAN)</Link>
         </li>
         <li>
+          <Link href="/logo-maker">AI Logo Maker</Link>
+        </li>
+        <li>
           <Link href="/shorts">Video to Shorts (9:16)</Link>
         </li>
         <li>

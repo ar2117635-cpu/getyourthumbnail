@@ -18,6 +18,11 @@ const RELATED_TOOL_LINKS: ToolFooterLink[] = [
     desc: "16:9, 9:16 & 1:1 creator workflow",
   },
   {
+    label: "AI Logo Maker",
+    href: "/logo-maker",
+    desc: "Generate brand logos + 1 free preview",
+  },
+  {
     label: "Image Enhancer (2x/4x)",
     href: "/enhancer",
     desc: "Browser Real-ESRGAN upscaling",

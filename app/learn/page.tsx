@@ -105,6 +105,9 @@ export default function LearnHubPage() {
             <Link href="/?tool=thumbnail" style={{ color: "#c9bfe0", textDecoration: "none" }}>
               Thumbnail Studio
             </Link>
+            <Link href="/logo-maker" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              AI Logo Maker
+            </Link>
             <Link href="/enhancer" style={{ color: "#c9bfe0", textDecoration: "none" }}>
               Image Enhancer
             </Link>
