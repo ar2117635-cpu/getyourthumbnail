@@ -99,7 +99,8 @@ export default function PrivacyPolicyPage() {
       <h2>10. Contact</h2>
       <p>
         For privacy-related questions, please visit our{" "}
-        <Link href="/contact">Contact Us</Link> page or review our{" "}
+        <Link href="/contact">Contact Us</Link> page, explore our{" "}
+        <Link href="/learn">Creator Guides</Link>, or review our{" "}
         <Link href="/terms">Terms and Conditions</Link>.
       </p>
     </main>

@@ -1,9 +1,18 @@
 import Link from "next/link";
+import { RichInlineText } from "@/components/RichInlineText";
 import type { GuideArticleData } from "@/lib/guidesData";
 import { GUIDE_ARTICLES } from "@/lib/guidesData";
 
 export function GuideArticleTemplate({ article }: { article: GuideArticleData }) {
-  const otherGuides = GUIDE_ARTICLES.filter((g) => g.slug !== article.slug).slice(0, 3);
+  const relatedPool = article.relatedGuideSlugs?.length
+    ? article.relatedGuideSlugs
+        .map((slug) => GUIDE_ARTICLES.find((g) => g.slug === slug))
+        .filter((g): g is GuideArticleData => Boolean(g && g.slug !== article.slug))
+    : [];
+  const fallbackPool = GUIDE_ARTICLES.filter(
+    (g) => g.slug !== article.slug && !relatedPool.some((r) => r.slug === g.slug)
+  );
+  const otherGuides = [...relatedPool, ...fallbackPool].slice(0, 4);
 
   return (
     <div
@@ -90,6 +99,9 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
             <Link href="/shorts" style={{ color: "#c9bfe0", textDecoration: "none" }}>
               Shorts
             </Link>
+            <Link href="/smart-clips" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Smart Clips
+            </Link>
             <Link
               href="/?tool=thumbnail"
               style={{
@@ -147,7 +159,9 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
               </span>
               <span>{article.readTime}</span>
               <span>·</span>
-              <time dateTime={article.dateModified}>Updated {article.dateModified}</time>
+              <time dateTime={article.dateModified}>Reviewed {article.dateModified}</time>
+              <span>·</span>
+              <span>GetYourThumbnail Editorial</span>
             </div>
 
             <h1
@@ -163,7 +177,7 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
             </h1>
 
             <p style={{ margin: "0 0 20px", color: "#c9bfe0", fontSize: "1.03rem", lineHeight: 1.68 }}>
-              {article.summary}
+              <RichInlineText text={article.summary} />
             </p>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
@@ -215,11 +229,65 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
             <ul style={{ margin: 0, paddingLeft: "20px", color: "#ded6f0", lineHeight: 1.7, fontSize: "0.94rem" }}>
               {article.keyTakeaways.map((item) => (
                 <li key={item} style={{ marginBottom: "4px" }}>
-                  {item}
+                  <RichInlineText text={item} />
                 </li>
               ))}
             </ul>
           </section>
+
+          {/* Optional Comparison / Spec Table */}
+          {article.comparisonTable ? (
+            <section
+              style={{
+                background: "#151122",
+                border: "1px solid #302741",
+                borderRadius: "16px",
+                padding: "20px 22px",
+                marginBottom: "28px",
+                overflowX: "auto",
+              }}
+            >
+              <h2 style={{ margin: "0 0 12px", fontSize: "1.18rem", color: "#f5f1ff" }}>
+                {article.comparisonTable.caption}
+              </h2>
+              <table
+                style={{
+                  width: "100%",
+                  borderCollapse: "collapse",
+                  fontSize: "0.9rem",
+                  textAlign: "left",
+                }}
+              >
+                <thead>
+                  <tr style={{ borderBottom: "1px solid #3c3152", color: "#d4b5ff" }}>
+                    {article.comparisonTable.headers.map((header) => (
+                      <th key={header} style={{ padding: "10px 12px", fontWeight: 700 }}>
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {article.comparisonTable.rows.map((row, rIdx) => (
+                    <tr key={rIdx} style={{ borderBottom: "1px solid #261f36", color: "#ded6f0" }}>
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          style={{
+                            padding: "10px 12px",
+                            fontWeight: cIdx === 0 ? 600 : 400,
+                            lineHeight: 1.5,
+                          }}
+                        >
+                          <RichInlineText text={cell} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          ) : null}
 
           {/* Guide Sections */}
           <div style={{ display: "grid", gap: "26px", marginBottom: "34px" }}>
@@ -245,7 +313,7 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
                       lineHeight: 1.75,
                     }}
                   >
-                    {para}
+                    <RichInlineText text={para} />
                   </p>
                 ))}
                 {section.bullets ? (
@@ -260,7 +328,7 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
                   >
                     {section.bullets.map((b) => (
                       <li key={b} style={{ marginBottom: "4px" }}>
-                        {b}
+                        <RichInlineText text={b} />
                       </li>
                     ))}
                   </ul>
@@ -278,7 +346,7 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
                       lineHeight: 1.6,
                     }}
                   >
-                    <strong>Creator Tip:</strong> {section.tip}
+                    <strong>Creator Tip:</strong> <RichInlineText text={section.tip} linkColor="#93c5fd" />
                   </div>
                 ) : null}
               </section>
@@ -309,7 +377,7 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
                 >
                   <h3 style={{ margin: "0 0 6px", fontSize: "1.02rem" }}>{faq.question}</h3>
                   <p style={{ margin: 0, color: "#a39bb7", fontSize: "0.92rem", lineHeight: 1.65 }}>
-                    {faq.answer}
+                    <RichInlineText text={faq.answer} />
                   </p>
                 </article>
               ))}
@@ -317,7 +385,7 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
           </section>
         </article>
 
-        {/* Recommended Tool + Related Guides */}
+        {/* Recommended Workflow + Tool */}
         <section
           style={{
             background: "linear-gradient(135deg, rgba(166,107,255,0.14), rgba(98,169,255,0.1))",
@@ -358,7 +426,7 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
         </section>
 
         <section>
-          <h2 style={{ margin: "0 0 12px", fontSize: "1.22rem" }}>More Creator Guides</h2>
+          <h2 style={{ margin: "0 0 12px", fontSize: "1.22rem" }}>Related Creator Guides</h2>
           <div
             style={{
               display: "grid",
@@ -418,11 +486,26 @@ export function GuideArticleTemplate({ article }: { article: GuideArticleData })
             <Link href="/free-ai-thumbnail-generator" style={{ color: "#c9bfe0", textDecoration: "none" }}>
               Free AI Thumbnail Generator
             </Link>
+            <Link href="/ai-youtube-thumbnail-maker" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              YouTube Thumbnail Maker
+            </Link>
+            <Link href="/gaming-thumbnail-maker" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Gaming Thumbnail Maker
+            </Link>
+            <Link href="/video-to-thumbnail-generator" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Video to Thumbnail
+            </Link>
             <Link href="/about" style={{ color: "#c9bfe0", textDecoration: "none" }}>
               About
             </Link>
+            <Link href="/contact" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Contact
+            </Link>
             <Link href="/privacy-policy" style={{ color: "#c9bfe0", textDecoration: "none" }}>
               Privacy
+            </Link>
+            <Link href="/terms" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Terms
             </Link>
           </div>
         </div>

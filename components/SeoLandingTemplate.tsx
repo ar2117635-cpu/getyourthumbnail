@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RichInlineText } from "@/components/RichInlineText";
 import type { SeoLandingPageData } from "@/lib/seoPagesData";
 
 export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
@@ -169,7 +170,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
               lineHeight: 1.65,
             }}
           >
-            {page.intro}
+            <RichInlineText text={page.intro} />
           </p>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginBottom: "24px" }}>
@@ -285,7 +286,9 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
                   STEP {ws.step}
                 </span>
                 <h3 style={{ margin: "0 0 8px", fontSize: "1.05rem", color: "#f5f1ff" }}>{ws.title}</h3>
-                <p style={{ margin: 0, color: "#a39bb7", fontSize: "0.9rem", lineHeight: 1.6 }}>{ws.detail}</p>
+                <p style={{ margin: 0, color: "#a39bb7", fontSize: "0.9rem", lineHeight: 1.6 }}>
+                  <RichInlineText text={ws.detail} />
+                </p>
               </article>
             ))}
           </div>
@@ -322,7 +325,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
               >
                 <h3 style={{ margin: "0 0 8px", fontSize: "1.03rem", color: "#f5f1ff" }}>{feat.title}</h3>
                 <p style={{ margin: 0, color: "#a39bb7", fontSize: "0.9rem", lineHeight: 1.6 }}>
-                  {feat.description}
+                  <RichInlineText text={feat.description} />
                 </p>
               </article>
             ))}
@@ -352,7 +355,7 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
           <ul style={{ margin: 0, paddingLeft: "20px", color: "#c9bfe0", lineHeight: 1.7, fontSize: "0.93rem" }}>
             {page.comparisonBullets.map((bullet) => (
               <li key={bullet} style={{ marginBottom: "6px" }}>
-                {bullet}
+                <RichInlineText text={bullet} />
               </li>
             ))}
           </ul>
@@ -549,8 +552,20 @@ export function SeoLandingTemplate({ page }: { page: SeoLandingPageData }) {
             <Link href="/learn" style={{ color: "#c9bfe0", textDecoration: "none" }}>
               Creator Guides
             </Link>
+            <Link href="/enhancer" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Image Enhancer
+            </Link>
+            <Link href="/shorts" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Video to Shorts
+            </Link>
+            <Link href="/smart-clips" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Smart Clips
+            </Link>
             <Link href="/about" style={{ color: "#c9bfe0", textDecoration: "none" }}>
               About
+            </Link>
+            <Link href="/contact" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Contact
             </Link>
             <Link href="/privacy-policy" style={{ color: "#c9bfe0", textDecoration: "none" }}>
               Privacy

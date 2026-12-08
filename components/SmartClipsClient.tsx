@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import VideoTimelineEditor from "@/components/VideoTimelineEditor";
+import { ToolRelatedFooter } from "@/components/ToolRelatedFooter";
 import {
   assessDeviceSafety,
   cancelActiveFFmpegJob,
@@ -1653,6 +1654,8 @@ export default function SmartClipsPage() {
             )}
           </section>
         )}
+
+        <ToolRelatedFooter currentPath="/smart-clips" />
       </div>
     </main>
   );

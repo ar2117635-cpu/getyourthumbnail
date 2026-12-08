@@ -3,6 +3,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { ToolRelatedFooter } from "@/components/ToolRelatedFooter";
 
 const MODEL_URL =
   "https://huggingface.co/thisismert/real-esrgan-onnx/resolve/main/onnx/realesr-general-x4v3.onnx";
@@ -616,6 +617,8 @@ export default function ImageEnhancer() {
         <p style={styles.footer}>
           GetYourThumbnail · Real-ESRGAN Image Enhancer
         </p>
+
+        <ToolRelatedFooter currentPath="/enhancer" />
       </div>
     </main>
   );

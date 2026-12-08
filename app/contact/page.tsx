@@ -57,6 +57,8 @@ export default function ContactPage() {
 
       <p>
         <Link href="/">GetYourThumbnail Studio</Link> ·{" "}
+        <Link href="/free-ai-thumbnail-generator">Free AI Thumbnail Generator</Link> ·{" "}
+        <Link href="/learn">Creator Guides</Link> ·{" "}
         <Link href="/about">About</Link> ·{" "}
         <Link href="/privacy-policy">Privacy Policy</Link> ·{" "}
         <Link href="/terms">Terms</Link>

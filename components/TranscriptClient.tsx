@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { ToolRelatedFooter } from "@/components/ToolRelatedFooter";
 import {
   acquireConsumerLock,
   buildLocalFileSignature,
@@ -672,6 +673,8 @@ export default function TranscriptPage() {
             </div>
           </section>
         )}
+
+        <ToolRelatedFooter currentPath="/transcript" />
       </div>
     </main>
   );

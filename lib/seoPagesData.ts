@@ -69,7 +69,7 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
     eyebrow: "Free AI Thumbnail Generator",
     h1: "Free AI Thumbnail Generator Online",
     intro:
-      "Generate scroll-stopping thumbnail concepts and high-resolution PNG exports directly in your browser. Start from a quick topic prompt or sample frames locally from your MP4, MOV, or WEBM video without installing desktop editors.",
+      "Generate scroll-stopping thumbnail concepts and high-resolution PNG exports in [Thumbnail Studio](/?tool=thumbnail). Start from a topic prompt or sample frames locally from your MP4, MOV, or WEBM video, then polish sharpness in our free [Image Enhancer](/enhancer).",
     primaryCtaLabel: "Launch Free AI Thumbnail Generator",
     primaryCtaHref: "/?tool=thumbnail",
     secondaryCtaLabel: "Upscale Image 4x Free",
@@ -81,26 +81,26 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       "Free to use online with no watermark added to exported images",
     ],
     audienceNote:
-      "Built for solo creators, educators, reviewers, and editors who want multiple visual directions quickly instead of staring at a blank canvas.",
+      "Built for solo creators, educators, reviewers, and editors comparing AI vs manual speed—see our [AI vs manual thumbnail guide](/learn/ai-thumbnail-generator-vs-manual-design) for full workflow tips.",
     workflowTitle: "How the Free AI Thumbnail Generator Works",
     workflowSteps: [
       {
         step: "01",
         title: "Add a Video or Topic Prompt",
         detail:
-          "Drop an MP4, MOV, or WEBM file to capture local reference frames in your browser, or type your video title and main hook.",
+          "Drop an MP4, MOV, or WEBM file into [Thumbnail Studio](/?tool=thumbnail) to capture local reference frames in your browser, or type your video title and main hook.",
       },
       {
         step: "02",
         title: "Pick From 4 AI Visual Concepts",
         detail:
-          "GetYourThumbnail drafts four distinct angles—Action, Emotional Close-Up, Mystery, and Cinematic Poster—so you can test contrasting compositions.",
+          "GetYourThumbnail drafts four distinct angles—Action, Emotional Close-Up, Mystery, and Cinematic Poster—covered in our guide on [choosing the best thumbnail](/learn/how-to-choose-the-best-youtube-thumbnail).",
       },
       {
         step: "03",
         title: "Select Ratio & Export PNG",
         detail:
-          "Choose 16:9 (YouTube standard), 9:16 (Shorts cover), or 1:1, generate the artwork, refine with the Image Enhancer if desired, and download PNG.",
+          "Choose 16:9 ([YouTube size specs](/learn/best-youtube-thumbnail-size-and-format)), 9:16 (Shorts cover), or 1:1, generate artwork, refine inside [Image Enhancer](/enhancer), and download PNG.",
       },
     ],
     featuresTitle: "What You Get in One Browser Workflow",
@@ -108,29 +108,29 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       {
         title: "Zero Watermark PNG Downloads",
         description:
-          "Download clean PNG assets ready for YouTube Studio upload, paired cleanly with our 2x/4x Real-ESRGAN browser Image Enhancer when you need extra sharpness.",
+          "Download clean PNG assets ready for YouTube Studio upload, paired cleanly with our 2x/4x Real-ESRGAN [Image Enhancer](/enhancer) when you need sharper detail.",
       },
       {
         title: "Multi-Concept Creative Framing",
         description:
-          "Instead of outputting one generic layout, the studio suggests four contrasting visual stories tailored to your subject and video context.",
+          "Instead of outputting one generic layout, [Thumbnail Studio](/?tool=thumbnail) suggests four contrasting visual stories tailored to your subject and video context.",
       },
       {
         title: "Privacy-Friendly Video Sampling",
         description:
-          "When extracting reference frames from a video file in Thumbnail Studio, HTML5 canvas sampling runs locally in your browser without uploading full raw footage.",
+          "When extracting reference frames in [Video to Thumbnail](/video-to-thumbnail-generator) mode, HTML5 canvas sampling runs locally without uploading full raw footage.",
       },
       {
         title: "Complete Creator Toolkit Next Door",
         description:
-          "Turn the same video into 9:16 Shorts clips, SRT/VTT captions, AI Smart Clips, or a full searchable transcript from the same workspace.",
+          "Turn the same video into 9:16 [Shorts clips](/shorts), [SRT/VTT captions](/?tool=captions), [AI Smart Clips](/smart-clips), or a full [Video to Transcript](/transcript).",
       },
     ],
     comparisonNoteTitle: "Best Practices Before You Publish",
     comparisonBullets: [
-      "Upload final PNG or JPG files at 1280×720 or higher in 16:9 for desktop, TV, and mobile feed clarity.",
-      "Avoid putting crucial text or faces in the bottom-right corner where YouTube renders the video timestamp badge.",
-      "Compare your generated 16:9 design scaled down to phone width—strong subject separation beats crowded small badges.",
+      "Upload final PNG or JPG files at 1280×720 or higher in 16:9—follow our [YouTube thumbnail size & format guide](/learn/best-youtube-thumbnail-size-and-format).",
+      "Avoid putting crucial text or faces in the bottom-right timestamp corner—check [thumbnail design mistakes to avoid](/learn/youtube-thumbnail-design-mistakes-to-avoid).",
+      "Compare your generated 16:9 design scaled down to phone width; strong subject separation beats crowded small badges.",
     ],
     relatedPages: [
       {
@@ -151,14 +151,19 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
     ],
     relatedGuides: [
       {
-        label: "How to Create a YouTube Thumbnail Using AI",
+        label: "How to Make YouTube Thumbnails for Free Using AI",
         href: "/learn/how-to-create-a-youtube-thumbnail-using-ai",
-        description: "Step-by-step prompt and reference frame guide.",
+        description: "Step-by-step prompt, frame sampling, and free export guide.",
       },
       {
-        label: "Best YouTube Thumbnail Size and Format",
-        href: "/learn/best-youtube-thumbnail-size-and-format",
-        description: "Dimensions, aspect ratios, file limits, and safe margins.",
+        label: "AI Thumbnail Generator vs Manual Design",
+        href: "/learn/ai-thumbnail-generator-vs-manual-design",
+        description: "When to use AI ideation vs manual layer tools—or combine both.",
+      },
+      {
+        label: "YouTube Thumbnail Design Mistakes to Avoid",
+        href: "/learn/youtube-thumbnail-design-mistakes-to-avoid",
+        description: "Fix timestamp overlaps, muddy contrast, and clutter before uploading.",
       },
     ],
     faqs: [
@@ -202,7 +207,7 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
     eyebrow: "AI YouTube Thumbnail Maker",
     h1: "AI YouTube Thumbnail Maker Built for Higher Visual Clarity",
     intro:
-      "Packaging a YouTube video starts with a clear focal subject and strong contrast. Our AI YouTube Thumbnail Maker helps you explore four creative compositions from your topic or footage in seconds—ready for 16:9 YouTube uploads.",
+      "Packaging a YouTube video starts with a clear focal subject and strong contrast. Open [Thumbnail Studio](/?tool=thumbnail) to explore four creative compositions from your topic or footage in seconds—or review our guide on [improving YouTube thumbnail CTR](/learn/how-to-improve-youtube-thumbnail-ctr).",
     primaryCtaLabel: "Open YouTube Thumbnail Maker",
     primaryCtaHref: "/?tool=thumbnail",
     secondaryCtaLabel: "Read CTR Packaging Guide",
@@ -214,26 +219,26 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       "Pair with free AI Captions (.srt/.vtt) and Video to Transcript in the same suite",
     ],
     audienceNote:
-      "Ideal for YouTube tutorials, commentary, tech reviews, vlogs, podcasts, and documentary channels testing stronger visual hooks.",
+      "Ideal for tutorials, commentary, tech reviews, vlogs, and documentaries—pair with our [Free AI Thumbnail Generator](/free-ai-thumbnail-generator) overview or [YouTube Thumbnail Design Mistakes](/learn/youtube-thumbnail-design-mistakes-to-avoid) audit.",
     workflowTitle: "Go From Video Idea to Ready-to-Upload YouTube Cover",
     workflowSteps: [
       {
         step: "01",
         title: "Feed Your Hook or Video File",
         detail:
-          "Describe what happens in the video or attach your finished edit so Thumbnail Studio samples key moments directly on your device.",
+          "Describe what happens in the video or attach your finished edit in [Thumbnail Studio](/?tool=thumbnail) so local frames capture your actual aesthetic.",
       },
       {
         step: "02",
         title: "Compare Four Visual Angles",
         detail:
-          "Review Action, Emotional Close-Up, Mystery, and Cinematic Poster prompts—choosing the framing that matches your video title without repeating it verbatim.",
+          "Review Action, Emotional Close-Up, Mystery, and Cinematic Poster prompts using our [thumbnail selection framework](/learn/how-to-choose-the-best-youtube-thumbnail) without repeating the title verbatim.",
       },
       {
         step: "03",
         title: "Generate, Enhance & Publish",
         detail:
-          "Render the 16:9 artwork, optionally run a 2x/4x pass in Image Enhancer for crisp facial detail, and export PNG for YouTube Studio.",
+          "Render the 16:9 artwork, optionally run a 2x/4x pass in [Image Enhancer](/enhancer) for crisp facial detail, and export PNG for YouTube Studio.",
       },
     ],
     featuresTitle: "YouTube Creator Features Without Subscriptions",
@@ -241,29 +246,29 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       {
         title: "Concept Diversity First",
         description:
-          "Great packaging comes from picking the right story angle. Seeing four different visual concepts helps you avoid cluttered first drafts.",
+          "Great packaging comes from picking the right story angle. Seeing four different visual concepts helps you avoid common [thumbnail mistakes](/learn/youtube-thumbnail-design-mistakes-to-avoid).",
       },
       {
         title: "Shorts & Community Ratios Included",
         description:
-          "Need matching promotional covers? Switch from 16:9 widescreen to 9:16 vertical Shorts or 1:1 square community feed visuals inside the same studio.",
+          "Need matching promotional covers? Switch from 16:9 widescreen to 9:16 vertical [Shorts](/shorts) or 1:1 square visuals inside [Thumbnail Studio](/?tool=thumbnail).",
       },
       {
         title: "Matched Clip & Subtitle Tools",
         description:
-          "Once your main video thumbnail is ready, jump straight to Video to Shorts or AI Smart Clips to repurpose highlights cleanly.",
+          "Once your main video thumbnail is ready, jump straight to [Video to Shorts](/shorts), [AI Smart Clips](/smart-clips), or [AI Caption Studio](/?tool=captions).",
       },
       {
         title: "Instant Browser Access",
         description:
-          "No account wall just to test concepts, no Photoshop plugins, and no watermarked preview downloads.",
+          "No account wall just to test concepts, no paid templates, and zero watermarked preview downloads—also see our [Free YouTube Thumbnail Maker](/free-youtube-thumbnail-maker) guide.",
       },
     ],
     comparisonNoteTitle: "Packaging Checklist for YouTube Feeds",
     comparisonBullets: [
       "Make the primary subject occupy enough frame area to remain recognizable at small mobile card sizes.",
-      "Let the title explain the curiosity or outcome while the thumbnail shows the tension, reaction, or before/after visual.",
-      "Check YouTube's official specs: 1280×720 minimum width, 16:9 ratio, under 2 MB file size in JPG, GIF, or PNG.",
+      "Let the title explain the curiosity gap while the thumbnail shows tension—read [how to choose the best YouTube thumbnail](/learn/how-to-choose-the-best-youtube-thumbnail).",
+      "Check YouTube's official specs in our [size & format guide](/learn/best-youtube-thumbnail-size-and-format): 1280×720 minimum width, 16:9 ratio, under 2 MB.",
     ],
     relatedPages: [
       {
@@ -287,6 +292,11 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
         label: "How to Improve YouTube Thumbnail Click-Through Rate",
         href: "/learn/how-to-improve-youtube-thumbnail-ctr",
         description: "Practical rules on contrast, focal clarity, and title pairing.",
+      },
+      {
+        label: "How to Choose the Best YouTube Thumbnail",
+        href: "/learn/how-to-choose-the-best-youtube-thumbnail",
+        description: "4-step evaluation rubric before publishing in YouTube Studio.",
       },
       {
         label: "Best YouTube Thumbnail Size and Format",
@@ -335,7 +345,7 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
     eyebrow: "Gaming Thumbnail Maker",
     h1: "Free Gaming Thumbnail Maker for Gameplay, Challenges & Streams",
     intro:
-      "Gaming feeds move fast—muddy screenshots blend right into the sidebar. Use GetYourThumbnail to sample peak gameplay frames or prompt bold Action, Mystery, and Cinematic Poster scenes built to pop on dark mode feeds.",
+      "Gaming feeds move fast—muddy screenshots blend right into dark mode sidebars. Use [Thumbnail Studio](/?tool=thumbnail) to sample peak gameplay frames or prompt bold Action and Cinematic Poster scenes, then read our full [gaming thumbnail guide](/learn/how-to-make-gaming-thumbnails).",
     primaryCtaLabel: "Make a Gaming Thumbnail Now",
     primaryCtaHref: "/?tool=thumbnail",
     secondaryCtaLabel: "Read Gaming Thumbnail Guide",
@@ -347,26 +357,26 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       "Convert clutch rounds into 9:16 Shorts via Video to Shorts or AI Smart Clips",
     ],
     audienceNote:
-      "Made for Let's Play channels, challenge runs, patch breakdowns, esports recaps, and stream highlight editors.",
+      "Made for Let's Play channels, challenge runs, patch breakdowns, esports recaps, and stream editors—also explore [Video to Thumbnail](/video-to-thumbnail-generator) for clip frame workflows.",
     workflowTitle: "Turn Gameplay Into Clean, High-Contrast Thumbnails",
     workflowSteps: [
       {
         step: "01",
         title: "Sample Your Clutch Clip or Describe the Run",
         detail:
-          "Load your gameplay MP4/MOV/WEBM locally to grab crisp reference frames, or type your challenge hook (for example, Hardcore Day 100 boss fight).",
+          "Load your gameplay MP4/MOV/WEBM locally in [Thumbnail Studio](/?tool=thumbnail) to grab reference frames, or type your challenge hook (for example, Hardcore Day 100 boss fight).",
       },
       {
         step: "02",
         title: "Select High-Energy Visual Direction",
         detail:
-          "Pick Action for kinetic combat framing, Mystery for hidden lore/mods, or Emotional Close-Up for streamer reaction covers.",
+          "Pick Action for kinetic combat framing, Mystery for hidden lore/mods, or Emotional Close-Up for streamer reaction covers—learn nuances in our [gaming thumbnail tutorial](/learn/how-to-make-gaming-thumbnails).",
       },
       {
         step: "03",
         title: "Upscale & Clip Highlights Together",
         detail:
-          "Download your 16:9 PNG thumbnail, boost resolution in Image Enhancer if needed, and slice stream highlights with AI Smart Clips.",
+          "Download your 16:9 PNG thumbnail, boost resolution in [Image Enhancer](/enhancer), and slice vertical highlights with [AI Smart Clips](/smart-clips) or [Video to Shorts](/shorts).",
       },
     ],
     featuresTitle: "Designed for Crowded Gaming Feeds",
@@ -374,29 +384,29 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       {
         title: "Dark-UI Color Separation",
         description:
-          "Gameplay often happens in dim caves or neon maps. AI concepts push rim lighting and clear foreground/background depth so subjects stay legible.",
+          "Gameplay often happens in dim caves or neon maps. AI concepts push rim lighting and clear foreground/background depth—avoiding common [design mistakes](/learn/youtube-thumbnail-design-mistakes-to-avoid).",
       },
       {
         title: "Browser-Side Frame Grabbing",
         description:
-          "Scrub large OBS recordings in your browser without waiting on a slow gigabyte upload before picking your reference frame.",
+          "Scrub OBS recordings locally in [Thumbnail Studio](/?tool=thumbnail) without waiting on multi-gigabyte uploads, or follow our [video frame extraction guide](/learn/how-to-extract-thumbnails-from-videos).",
       },
       {
         title: "AI Upscaler for In-Game Captures",
         description:
-          "Upscale zoomed-in crops or older 720p captures 2x or 4x locally using our Real-ESRGAN browser Image Enhancer.",
+          "Upscale zoomed-in crops or older 720p captures 2x or 4x locally using our Real-ESRGAN [Image Enhancer](/enhancer).",
       },
       {
         title: "Multi-Format Exports",
         description:
-          "Generate 16:9 covers for long-form episodes and 9:16 covers for YouTube Shorts, TikTok, and Reels highlights.",
+          "Generate 16:9 covers for long-form episodes and 9:16 covers for [YouTube Shorts](/shorts), TikTok, and Reels highlights.",
       },
     ],
     comparisonNoteTitle: "Three Quick Fixes for Better Gaming Thumbnails",
     comparisonBullets: [
       "Hide cluttered in-game minimaps, chat overlays, or tiny damage numbers that distract at mobile size.",
       "Focus on one clear confrontation—player vs boss, rare loot reveal, or dramatic survival moment.",
-      "Keep subtle glow and sharp foreground contrast against blurred scenery for instant readability.",
+      "Keep subtle rim glow and sharp foreground contrast against blurred scenery, matching [YouTube thumbnail size specs](/learn/best-youtube-thumbnail-size-and-format).",
     ],
     relatedPages: [
       {
@@ -417,14 +427,19 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
     ],
     relatedGuides: [
       {
-        label: "How to Make Gaming Thumbnails",
+        label: "How to Create Gaming Thumbnails for YouTube",
         href: "/learn/how-to-make-gaming-thumbnails",
-        description: "Lighting, focal framing, and uncluttered compositions for gamers.",
+        description: "Genre lighting, focal framing, and uncluttered compositions for gamers.",
       },
       {
         label: "How to Extract Thumbnails from Videos",
         href: "/learn/how-to-extract-thumbnails-from-videos",
         description: "Capture sharper frames from OBS and gameplay edits.",
+      },
+      {
+        label: "YouTube Thumbnail Design Mistakes to Avoid",
+        href: "/learn/youtube-thumbnail-design-mistakes-to-avoid",
+        description: "Eliminate tiny HUD clutter and dark-mode contrast issues.",
       },
     ],
     faqs: [
@@ -468,7 +483,7 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
     eyebrow: "Video to Thumbnail Generator",
     h1: "Video to Thumbnail Generator From Local Footage",
     intro:
-      "Stop relying on blurry auto-selected video frames. Our Video to Thumbnail Generator samples key frames from your MP4, MOV, or WEBM clip directly in your browser, analyzes the visual context, and gives you four AI concepts ready to render as crisp PNGs.",
+      "Stop relying on blurry auto-selected video frames. Our Video to Thumbnail flow inside [Thumbnail Studio](/?tool=thumbnail) samples key frames from MP4, MOV, or WEBM footage locally in your browser, drafts four AI concepts, and exports crisp PNG covers.",
     primaryCtaLabel: "Convert Video to Thumbnail",
     primaryCtaHref: "/?tool=thumbnail",
     secondaryCtaLabel: "Read Frame Extraction Guide",
@@ -480,26 +495,26 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       "Also includes Video to Shorts, AI Smart Clips, Captions, and Video to Transcript",
     ],
     audienceNote:
-      "Great for vloggers, interviewers, product reviewers, podcasters, and documentary editors working straight from exported footage.",
+      "Great for vloggers, interviewers, product reviewers, podcasters, and gameplay editors—see our [frame extraction tutorial](/learn/how-to-extract-thumbnails-from-videos) or try [AI Smart Clips](/smart-clips).",
     workflowTitle: "From Raw Video File to Finished Thumbnail PNG",
     workflowSteps: [
       {
         step: "01",
         title: "Drop Your Video File Locally",
         detail:
-          "Select an MP4, MOV, or WEBM file in Thumbnail Studio. Browser canvas logic extracts sharp representative frames without uploading the whole video.",
+          "Select an MP4, MOV, or WEBM file in [Thumbnail Studio](/?tool=thumbnail). Browser canvas logic extracts representative frames without uploading the whole video.",
       },
       {
         step: "02",
         title: "Generate Context-Aware Concepts",
         detail:
-          "Add an optional title or focus note and let AI draft four tailored visual directions inspired by your actual video scenes.",
+          "Add an optional title or focus note and let AI draft four visual directions—compare them with our [thumbnail choice guide](/learn/how-to-choose-the-best-youtube-thumbnail).",
       },
       {
         step: "03",
         title: "Render PNG or Upscale Further",
         detail:
-          "Export your favorite 16:9, 9:16, or 1:1 composition, or send any extracted frame straight to the Image Enhancer for 2x/4x upscaling.",
+          "Export your 16:9, 9:16, or 1:1 composition, sharpen softer 720p frames inside [Image Enhancer](/enhancer), or extract clips via [Video to Shorts](/shorts).",
       },
     ],
     featuresTitle: "Why Scene Sampling Beats Random Auto-Frames",
@@ -507,29 +522,29 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       {
         title: "Zero Motion-Blur Roulette",
         description:
-          "Video platforms often grab mid-blink or smeared transition frames. Generating dedicated AI concepts around your scenes creates cleaner focal clarity.",
+          "Video platforms often grab mid-blink or smeared transition frames. Generating dedicated AI concepts in [Thumbnail Studio](/?tool=thumbnail) delivers cleaner focal clarity.",
       },
       {
         title: "Keep Big Files Private on Device",
         description:
-          "Thumbnail Studio samples frames client-side in HTML5 video + canvas memory, saving bandwidth and upload wait times.",
+          "Thumbnail Studio samples frames client-side in HTML5 canvas memory, saving bandwidth before you explore [free YouTube thumbnail workflows](/free-youtube-thumbnail-maker).",
       },
       {
         title: "Full Repurposing Pipeline",
         description:
-          "Once you finish the thumbnail, cut Shorts clips (/shorts), extract top moments (/smart-clips), or export transcripts (/transcript) from the same video.",
+          "From the same footage, cut 9:16 [Shorts clips](/shorts), detect highlights with [AI Smart Clips](/smart-clips), generate [captions](/?tool=captions), or export [transcripts](/transcript).",
       },
       {
         title: "Flexible Output Ratios",
         description:
-          "Publish one video across platforms by outputting matching 16:9 landscape and 9:16 vertical covers.",
+          "Publish one video across channels by outputting matching 16:9 YouTube and 9:16 Shorts covers per our [thumbnail size guide](/learn/best-youtube-thumbnail-size-and-format).",
       },
     ],
     comparisonNoteTitle: "Tips When Turning Video Into Thumbnails",
     comparisonBullets: [
-      "Pick source clips with clear lighting on the main person or object so extracted frames convey accurate colors and mood.",
+      "Pick source clips with clear lighting on the main person or object so extracted frames convey clean contrast.",
       "Pair your video upload with a concise topic description so the concept generator knows what tension or payoff to emphasize.",
-      "For podcasts or talking-head videos, try Emotional Close-Up or Mystery concepts instead of a static wide studio shot.",
+      "For talking-head videos or podcasts, test Emotional Close-Up or Mystery concepts instead of wide studio frames.",
     ],
     relatedPages: [
       {
@@ -552,12 +567,17 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       {
         label: "How to Extract Thumbnails from Videos",
         href: "/learn/how-to-extract-thumbnails-from-videos",
-        description: "Avoid motion blur and turn frames into clean covers.",
+        description: "Avoid motion blur and turn raw frames into clean covers.",
       },
       {
         label: "Best YouTube Thumbnail Size and Format",
         href: "/learn/best-youtube-thumbnail-size-and-format",
-        description: "Exact pixel specs and compression rules.",
+        description: "Exact pixel specs, file size limits, and safe margins.",
+      },
+      {
+        label: "How to Make YouTube Thumbnails for Free Using AI",
+        href: "/learn/how-to-create-a-youtube-thumbnail-using-ai",
+        description: "Complete prompt-and-frame AI thumbnail workflow.",
       },
     ],
     faqs: [
@@ -601,7 +621,7 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
     eyebrow: "Free YouTube Thumbnail Maker",
     h1: "Free YouTube Thumbnail Maker With Zero Watermarks",
     intro:
-      "Growing a YouTube channel shouldn't require paying monthly template subscriptions before your first milestone. Build 16:9 thumbnail concepts with AI, sharpen screenshots up to 4x in your browser, and download clean PNG files at ₹0/$0.",
+      "Growing a YouTube channel shouldn't require monthly template subscriptions. Open [Thumbnail Studio](/?tool=thumbnail) to generate 16:9 concepts free, sharpen images up to 4x in our [Image Enhancer](/enhancer), and download clean PNG files at ₹0/$0.",
     primaryCtaLabel: "Start Creating Free",
     primaryCtaHref: "/?tool=thumbnail",
     secondaryCtaLabel: "Browse Free Creator Guides",
@@ -613,26 +633,26 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       "Includes free Shorts cutter, Smart Clips, Captions, and Transcript tools",
     ],
     audienceNote:
-      "Built for new YouTubers, students, indie educators, gamers, and small channels keeping production costs lean.",
+      "Built for new YouTubers, students, indie educators, and gamers—read our [free AI thumbnail step-by-step tutorial](/learn/how-to-create-a-youtube-thumbnail-using-ai) or compare [AI vs manual thumbnail design](/learn/ai-thumbnail-generator-vs-manual-design).",
     workflowTitle: "Everything Free Channels Need Before Hitting Publish",
     workflowSteps: [
       {
         step: "01",
         title: "Generate Your Thumbnail Concept",
         detail:
-          "Open Thumbnail Studio, enter your topic or drop your video file, and pick from 4 distinct AI concepts in 16:9, 9:16, or 1:1.",
+          "Open [Thumbnail Studio](/?tool=thumbnail), enter your topic or drop your video file, and pick from 4 distinct AI concepts in 16:9, 9:16, or 1:1.",
       },
       {
         step: "02",
         title: "Sharpen or Adjust in Image Enhancer",
         detail:
-          "Optionally run any image through Image Enhancer for 2x/4x Real-ESRGAN browser upscaling plus brightness, contrast, and sharpness tuning.",
+          "Run any image through [Image Enhancer](/enhancer) for 2x/4x Real-ESRGAN browser upscaling plus brightness, contrast, and sharpness tuning.",
       },
       {
         step: "03",
         title: "Repurpose the Upload Across Formats",
         detail:
-          "Create 9:16 Shorts clips, download .srt/.vtt captions for better accessibility, or grab a full video transcript—all inside one free workspace.",
+          "Create 9:16 [Shorts clips](/shorts), download [.srt/.vtt captions](/?tool=captions), extract [Smart Clips](/smart-clips), or export a [transcript](/transcript).",
       },
     ],
     featuresTitle: "Free Without Compromise",
@@ -640,29 +660,29 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
       {
         title: "Transparent ₹0 / $0 Workflow",
         description:
-          "No trial countdowns or surprise export watermarks when you click Download PNG.",
+          "No trial countdowns or surprise export watermarks when clicking Download PNG inside [Thumbnail Studio](/?tool=thumbnail).",
       },
       {
         title: "Browser-Powered AI Upscaling",
         description:
-          "Image Enhancer executes Real-ESRGAN ONNX WASM directly on your device—no cloud queue fees required.",
+          "[Image Enhancer](/enhancer) executes Real-ESRGAN ONNX WASM directly on your device—no cloud queue fees required.",
       },
       {
         title: "Browser-Powered FFmpeg Shorts Cutting",
         description:
-          "Trim vertical 9:16 clips up to 1080p MP4 with center crop or blurred background straight in the browser.",
+          "Trim vertical 9:16 clips up to 1080p MP4 inside [Video to Shorts](/shorts) straight in your browser.",
       },
       {
         title: "Educational Guides Included",
         description:
-          "Read step-by-step tutorials in our Creator Guides hub covering sizing, visual clarity, gaming frames, and CTR fundamentals.",
+          "Read practical tutorials in our [Creator Guides Hub](/learn) covering [specs](/learn/best-youtube-thumbnail-size-and-format), [mistakes to avoid](/learn/youtube-thumbnail-design-mistakes-to-avoid), and CTR packaging.",
       },
     ],
     comparisonNoteTitle: "Avoid Common Free-Tool Pitfalls",
     comparisonBullets: [
-      "Always inspect your thumbnail at both desktop theater size and small mobile subscription-feed size before uploading.",
-      "Keep contrast strong between foreground subjects and background scenery—blurry backgrounds help simple designs read fast.",
-      "Respect YouTube specs (1280×720, 16:9, under 2 MB) so Studio doesn't overly compress your colors.",
+      "Always inspect your thumbnail at desktop and small mobile sizes using our [thumbnail selection rubric](/learn/how-to-choose-the-best-youtube-thumbnail).",
+      "Keep contrast strong between foreground subjects and background scenery so covers stand out cleanly.",
+      "Respect [YouTube specs](/learn/best-youtube-thumbnail-size-and-format) (1280×720, 16:9, under 2 MB) so Studio preserves crisp edges.",
     ],
     relatedPages: [
       {
@@ -683,14 +703,19 @@ export const SEO_LANDING_PAGES: Record<LandingSlug, SeoLandingPageData> = {
     ],
     relatedGuides: [
       {
-        label: "How to Create a YouTube Thumbnail Using AI",
+        label: "How to Make YouTube Thumbnails for Free Using AI",
         href: "/learn/how-to-create-a-youtube-thumbnail-using-ai",
-        description: "Complete beginner-to-creator AI workflow.",
+        description: "Complete zero-budget workflow from idea to PNG.",
+      },
+      {
+        label: "YouTube Thumbnail Design Mistakes to Avoid",
+        href: "/learn/youtube-thumbnail-design-mistakes-to-avoid",
+        description: "Avoid cluttered text, blurry crops, and hidden corners.",
       },
       {
         label: "How to Improve YouTube Thumbnail Click-Through Rate",
         href: "/learn/how-to-improve-youtube-thumbnail-ctr",
-        description: "Design principles that earn legitimate clicks.",
+        description: "Design principles that earn legitimate viewer clicks.",
       },
     ],
     faqs: [

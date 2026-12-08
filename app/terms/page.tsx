@@ -98,7 +98,8 @@ export default function TermsPage() {
       <h2>10. Contact Us</h2>
       <p>
         For questions about these Terms, visit our{" "}
-        <Link href="/contact">Contact Us</Link> page or review our{" "}
+        <Link href="/contact">Contact Us</Link> page, browse our{" "}
+        <Link href="/learn">Creator Guides</Link>, or review our{" "}
         <Link href="/privacy-policy">Privacy Policy</Link>.
       </p>
     </main>

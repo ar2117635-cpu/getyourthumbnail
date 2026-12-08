@@ -53,6 +53,24 @@ export default function AboutPage() {
         <li>
           <Link href="/transcript">Video to Transcript</Link>
         </li>
+        <li>
+          <Link href="/free-ai-thumbnail-generator">Free AI Thumbnail Generator</Link>
+        </li>
+        <li>
+          <Link href="/ai-youtube-thumbnail-maker">AI YouTube Thumbnail Maker</Link>
+        </li>
+        <li>
+          <Link href="/gaming-thumbnail-maker">Gaming Thumbnail Maker</Link>
+        </li>
+        <li>
+          <Link href="/video-to-thumbnail-generator">Video to Thumbnail Generator</Link>
+        </li>
+        <li>
+          <Link href="/free-youtube-thumbnail-maker">Free YouTube Thumbnail Maker</Link>
+        </li>
+        <li>
+          <Link href="/learn">Creator Guides &amp; Tutorials</Link>
+        </li>
       </ul>
 
       <h2>Our Mission</h2>

@@ -1059,6 +1059,34 @@ export default function Home() {
                 </Link>
               </div>
 
+              <h2 style={{ marginTop: 28 }}>Popular Creator Articles</h2>
+              <div className="seo-links-grid">
+                <Link href="/learn/how-to-create-a-youtube-thumbnail-using-ai" className="seo-link-card">
+                  <strong>Make YouTube Thumbnails Free with AI</strong>
+                  <span>Step-by-step workflow from prompt or footage to PNG</span>
+                </Link>
+                <Link href="/learn/best-youtube-thumbnail-size-and-format" className="seo-link-card">
+                  <strong>Best YouTube Thumbnail Size &amp; Format</strong>
+                  <span>1280×720 16:9 resolution, 2 MB limit &amp; safe zones</span>
+                </Link>
+                <Link href="/learn/how-to-choose-the-best-youtube-thumbnail" className="seo-link-card">
+                  <strong>How to Choose the Best Thumbnail</strong>
+                  <span>4-point pre-publish visual packaging rubric</span>
+                </Link>
+                <Link href="/learn/youtube-thumbnail-design-mistakes-to-avoid" className="seo-link-card">
+                  <strong>Thumbnail Design Mistakes to Avoid</strong>
+                  <span>Fixes for clutter, dark-mode blend &amp; corner text</span>
+                </Link>
+                <Link href="/learn/how-to-make-gaming-thumbnails" className="seo-link-card">
+                  <strong>How to Create Gaming Thumbnails</strong>
+                  <span>OBS frame sampling, HUD cleanup &amp; rim lighting</span>
+                </Link>
+                <Link href="/learn/ai-thumbnail-generator-vs-manual-design" className="seo-link-card">
+                  <strong>AI vs Manual Thumbnail Design</strong>
+                  <span>Honest speed, control &amp; hybrid workflow breakdown</span>
+                </Link>
+              </div>
+
               <h2 style={{ marginTop: 28 }}>Frequently Asked Questions</h2>
               <div className="faq-list">
                 {HOME_FAQS.map((faq) => (

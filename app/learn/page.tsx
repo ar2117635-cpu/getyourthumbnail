@@ -327,6 +327,15 @@ export default function LearnHubPage() {
             <Link href="/about" style={{ color: "#c9bfe0", textDecoration: "none" }}>
               About
             </Link>
+            <Link href="/contact" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Contact
+            </Link>
+            <Link href="/privacy-policy" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Privacy
+            </Link>
+            <Link href="/terms" style={{ color: "#c9bfe0", textDecoration: "none" }}>
+              Terms
+            </Link>
           </div>
         </div>
       </footer>
