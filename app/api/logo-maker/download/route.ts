@@ -4,6 +4,7 @@ import {
   extractClientIp,
   verifyAssetAccessToken,
 } from "@/lib/logoAuth";
+import { detectGeneratedImageFormat } from "@/lib/logoPackages";
 import { getEntitlementSnapshot, loadAuthorizedLogoAsset } from "@/lib/logoStore";
 
 export const runtime = "nodejs";
@@ -70,11 +71,15 @@ export async function GET(request: Request) {
     );
   }
 
+  const detectedFormat = detectGeneratedImageFormat(loaded.pngBuffer);
+  const contentType = detectedFormat?.mimeType || "image/png";
+  const ext = detectedFormat?.extension || "png";
+
   return new NextResponse(new Uint8Array(loaded.pngBuffer), {
     status: 200,
     headers: {
-      "Content-Type": "image/png",
-      "Content-Disposition": `attachment; filename="getyourthumbnail-logo-${assetId.slice(0, 8)}.png"`,
+      "Content-Type": contentType,
+      "Content-Disposition": `attachment; filename="getyourthumbnail-logo-${assetId.slice(0, 8)}.${ext}"`,
       "Cache-Control": "private, no-store",
     },
   });

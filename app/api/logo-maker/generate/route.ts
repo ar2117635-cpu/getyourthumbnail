@@ -8,6 +8,7 @@ import {
 } from "@/lib/logoAuth";
 import {
   buildProfessionalLogoPrompt,
+  detectGeneratedImageFormat,
   LOGO_PACKAGES,
   TRANSPARENT_PNG_SUPPORTED,
   validateLogoInput,
@@ -131,20 +132,17 @@ export async function POST(request: Request) {
       );
     }
 
-    const pngBuffer = Buffer.from(imageBase64, "base64");
-    if (
-      pngBuffer.length < 16 ||
-      pngBuffer[0] !== 0x89 ||
-      pngBuffer[1] !== 0x50 ||
-      pngBuffer[2] !== 0x4e ||
-      pngBuffer[3] !== 0x47
-    ) {
-      throw new Error("Generated image payload was not a valid PNG. Credit automatically refunded.");
+    const imageBuffer = Buffer.from(imageBase64, "base64");
+    const detectedFormat = detectGeneratedImageFormat(imageBuffer);
+    if (!detectedFormat) {
+      throw new Error(
+        "Generated image payload was not a recognized PNG, JPEG, or WebP image. Credit automatically refunded."
+      );
     }
 
     const { assetId } = await storePrivateLogoAsset({
       snapshot,
-      pngBuffer,
+      pngBuffer: imageBuffer,
       tier: reservation.tierUsed,
       brandName: validated.value.brandName,
       industry: validated.value.industry,
@@ -168,6 +166,7 @@ export async function POST(request: Request) {
       industry: validated.value.industry,
       style: validated.value.style,
       background: validated.value.background,
+      mimeType: detectedFormat.mimeType,
       transparentPngSupported: TRANSPARENT_PNG_SUPPORTED,
       packageTier: reservation.tierUsed,
       previewOnly: !tierPkg.allowsCleanDownload,
@@ -176,7 +175,7 @@ export async function POST(request: Request) {
       commercialTerms: tierPkg.commercialTerms,
       width: tierPkg.resolutionWidth,
       height: tierPkg.resolutionHeight,
-      previewDataUrl: `data:image/png;base64,${imageBase64}`,
+      previewDataUrl: `data:${detectedFormat.mimeType};base64,${imageBase64}`,
       downloadUrl: tierPkg.allowsCleanDownload
         ? `/api/logo-maker/download?assetId=${encodeURIComponent(assetId)}&token=${encodeURIComponent(accessToken)}`
         : null,

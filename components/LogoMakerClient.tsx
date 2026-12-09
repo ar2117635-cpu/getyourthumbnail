@@ -651,10 +651,10 @@ export default function LogoMakerClient() {
                       {logo.downloadable && logo.downloadUrl ? (
                         <a
                           href={logo.downloadUrl}
-                          download={`getyourthumbnail-logo-${logo.assetId.slice(0, 8)}.png`}
+                          download
                           style={styles.downloadBtn}
                         >
-                          ↓ Download Purchased PNG
+                          ↓ Download Purchased Logo
                         </a>
                       ) : (
                         <div style={styles.lockedDownloadBox}>

@@ -294,3 +294,41 @@ export function buildProfessionalLogoPrompt(input: ValidatedLogoInput): string {
     .join(" ")
     .slice(0, 1800);
 }
+
+/**
+ * Detect actual image magic bytes returned by Cloudflare Workers AI (PNG, JPEG, or WebP).
+ */
+export function detectGeneratedImageFormat(bytes: Buffer): {
+  mimeType: "image/png" | "image/jpeg" | "image/webp";
+  extension: "png" | "jpg" | "webp";
+} | null {
+  if (
+    bytes.length >= 24 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47
+  ) {
+    return { mimeType: "image/png", extension: "png" };
+  }
+
+  if (bytes.length >= 16 && bytes[0] === 0xff && bytes[1] === 0xd8) {
+    return { mimeType: "image/jpeg", extension: "jpg" };
+  }
+
+  if (
+    bytes.length >= 16 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    return { mimeType: "image/webp", extension: "webp" };
+  }
+
+  return null;
+}
