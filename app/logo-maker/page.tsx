@@ -31,7 +31,7 @@ const LOGO_FAQS = [
   {
     question: "What USD logo packages are available?",
     answer:
-      "GetYourThumbnail lists Free Preview ($0 for 1 preview), Starter ($2.99 for 3 logo concepts & downloads), Creator ($6.99 for 10 concepts & commercial terms), and Business Pro ($14.99 for 25 concepts & commercial terms).",
+      "GetYourThumbnail lists Free Preview ($0 for 1 preview), and introductory USD packages: Starter ($0.99 for 3 logo concepts & downloads), Creator ($1.99 for 10 concepts & commercial terms), and Business Pro ($3.99 for 25 concepts & commercial terms), plus a separate manual-review FamPay UPI (INR) option.",
   },
   {
     question: "Are failed logo generations deducted from my credits?",

@@ -14,9 +14,9 @@ create table if not exists public.logo_transactions (
   user_id uuid not null references auth.users(id) on delete cascade,
   package_id text not null check (package_id in ('starter', 'creator', 'business_pro')),
   amount_cents integer not null check (amount_cents > 0),
-  currency text not null default 'USD' check (currency = 'USD'),
+  currency text not null default 'USD' check (currency in ('USD', 'INR')),
   credits_granted integer not null check (credits_granted > 0),
-  provider text not null default 'stripe',
+  provider text not null default 'stripe' check (provider in ('stripe', 'fampay_upi')),
   provider_checkout_session_id text unique,
   provider_transaction_id text unique,
   status text not null check (status in ('pending', 'paid', 'failed')),
@@ -145,7 +145,8 @@ begin
     set status = 'paid',
         provider_transaction_id = excluded.provider_transaction_id,
         confirmed_at = now()
-    where public.logo_transactions.status <> 'paid';
+    where public.logo_transactions.status <> 'paid'
+      and public.logo_transactions.provider = 'stripe';
 
   insert into public.logo_wallets (user_id, paid_credits, active_package)
   values (p_user_id, p_credits, p_package_id)

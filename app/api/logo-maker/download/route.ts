@@ -49,7 +49,7 @@ export async function GET(request: Request) {
       {
         success: false,
         error:
-          "Clean PNG downloads require a verified paid package ($2.99 Starter, $6.99 Creator, or $14.99 Business Pro). Free Preview is view-only.",
+          "Clean downloads require a verified paid package ($0.99 Starter, $1.99 Creator, or $3.99 Business Pro). Free Preview is view-only.",
       },
       { status: 403 }
     );

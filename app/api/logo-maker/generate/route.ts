@@ -63,7 +63,7 @@ export async function POST(request: Request) {
       {
         success: false,
         error:
-          "Additional logo variations require the Creator ($6.99) or Business Pro ($14.99) package.",
+          "Additional logo variations require the Creator ($1.99) or Business Pro ($3.99) package.",
       },
       { status: 403 }
     );

@@ -4,10 +4,13 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   COLOR_PRESETS,
+  FAMPAY_INR_PACKAGES,
+  FAMPAY_UPI_CONFIG,
   LOGO_BACKGROUNDS,
   LOGO_INDUSTRIES,
   LOGO_PACKAGE_LIST,
   LOGO_STYLES,
+  type FamPayInrPackage,
   type LogoBackground,
   type LogoIndustry,
   type LogoPackageConfig,
@@ -63,7 +66,7 @@ const FAQS = [
   },
   {
     q: "Are the USD logo packages one-time purchases or subscriptions?",
-    a: "All listed packages (Starter $2.99, Creator $6.99, and Business Pro $14.99) are one-time USD purchases with no recurring subscription fees.",
+    a: "All introductory USD packages (Starter $0.99, Creator $1.99, and Business Pro $3.99) are one-time Stripe USD purchases with no recurring subscription fees.",
   },
   {
     q: "Do exported logos support transparent PNG backgrounds?",
@@ -99,6 +102,16 @@ export default function LogoMakerClient() {
 
   const [authEmailInput, setAuthEmailInput] = useState("");
   const [authStatus, setAuthStatus] = useState("");
+  const [fampayPackages, setFampayPackages] = useState<FamPayInrPackage[]>(FAMPAY_INR_PACKAGES);
+  const [selectedInrPkg, setSelectedInrPkg] = useState<Exclude<LogoPackageId, "free">>("starter");
+  const [upiOrderId, setUpiOrderId] = useState("GYT-UPI-1001");
+  const [upiUtr, setUpiUtr] = useState("");
+  const [upiCopied, setUpiCopied] = useState(false);
+  const [upiSubmitting, setUpiSubmitting] = useState(false);
+  const [upiPendingNotice, setUpiPendingNotice] = useState<{
+    status: "pending" | "error";
+    text: string;
+  } | null>(null);
   const [checkoutBanner, setCheckoutBanner] = useState<{
     tone: "info" | "success" | "error";
     text: string;
@@ -114,6 +127,9 @@ export default function LogoMakerClient() {
       const data = (await res.json()) as EntitlementApiResponse;
       if (res.ok && data.success) {
         if (Array.isArray(data.packages)) setPackages(data.packages);
+        if (Array.isArray((data as { fampayInrPackages?: FamPayInrPackage[] }).fampayInrPackages)) {
+          setFampayPackages((data as { fampayInrPackages: FamPayInrPackage[] }).fampayInrPackages);
+        }
         setFreeCredits(data.freePreviewCreditsRemaining ?? 0);
         setPaidCredits(data.paidCreditsRemaining ?? 0);
         setActivePackage(data.activePackage || "free");
@@ -280,6 +296,54 @@ export default function LogoMakerClient() {
     }
   }
 
+  async function handleCopyUpiId() {
+    try {
+      await navigator.clipboard.writeText(FAMPAY_UPI_CONFIG.verifiedUpiId);
+      setUpiCopied(true);
+      setTimeout(() => setUpiCopied(false), 2500);
+    } catch {
+      setUpiCopied(false);
+    }
+  }
+
+  async function handleSubmitUpiReference(e: React.FormEvent) {
+    e.preventDefault();
+    setUpiPendingNotice(null);
+    setUpiSubmitting(true);
+    try {
+      const res = await fetch("/api/logo-maker/upi-submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          packageId: selectedInrPkg,
+          orderId: upiOrderId.trim(),
+          utr: upiUtr.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setUpiPendingNotice({
+          status: "error",
+          text: data.error || "Unable to submit UPI reference.",
+        });
+        return;
+      }
+      setUpiPendingNotice({
+        status: "pending",
+        text: data.message,
+      });
+      setUpiUtr("");
+      await refreshEntitlements();
+    } catch {
+      setUpiPendingNotice({
+        status: "error",
+        text: "Network error while submitting UPI reference.",
+      });
+    } finally {
+      setUpiSubmitting(false);
+    }
+  }
+
   async function handleSendMagicLink(e: React.FormEvent) {
     e.preventDefault();
     if (!supabase || !authEmailInput.trim()) return;
@@ -335,7 +399,7 @@ export default function LogoMakerClient() {
               ✦ Create Logo Now
             </a>
             <a href="#pricing" style={styles.secondaryBtn}>
-              View USD Packages ($0 – $14.99)
+              View Introductory USD Packages ($0 – $3.99)
             </a>
             <Link href="/?tool=thumbnail" style={styles.secondaryBtn}>
               Open Thumbnail Studio
@@ -570,7 +634,7 @@ export default function LogoMakerClient() {
                 title={
                   canGenerateVariations
                     ? "Create an alternate variation (uses 1 paid credit)"
-                    : "Variations unlock on Creator ($6.99) or Business Pro ($14.99)"
+                    : "Variations unlock on Creator ($1.99) or Business Pro ($3.99)"
                 }
                 style={{
                   ...styles.secondaryBtn,
@@ -658,8 +722,8 @@ export default function LogoMakerClient() {
                         </a>
                       ) : (
                         <div style={styles.lockedDownloadBox}>
-                          Full clean PNG downloads require a verified paid package ($2.99+ Starter,
-                          $6.99 Creator, or $14.99 Business Pro).
+                          Full clean downloads require a verified paid package ($0.99 Starter,
+                          $1.99 Creator, or $3.99 Business Pro).
                         </div>
                       )}
                     </div>
@@ -670,19 +734,19 @@ export default function LogoMakerClient() {
           </div>
         </section>
 
-        {/* Pricing Section */}
+        {/* Pricing Section (USD Stripe Checkout Only) */}
         <section id="pricing" style={styles.panel}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, marginBottom: 16 }}>
             <div>
-              <h2 style={styles.h2}>USD One-Time Logo Packages</h2>
+              <h2 style={styles.h2}>USD Logo Packages (Introductory Pricing · Stripe Checkout)</h2>
               <p style={{ margin: 0, fontSize: 13.5, color: "#a39bb7" }}>
-                Transparent USD one-time pricing. Paid packages activate strictly upon verified
-                merchant confirmation.
+                One-time introductory USD packages processed strictly through verified Stripe
+                Checkout. Credits grant only after payment confirmation.
               </p>
             </div>
             {!paidCheckoutEnabled && (
               <div style={styles.statusBanner}>
-                Checkout Disabled: awaiting merchant &amp; DB config (
+                Stripe USD Checkout Disabled: awaiting merchant &amp; DB config (
                 {missingConfig.join(", ") || "Stripe & Supabase"})
               </div>
             )}
@@ -758,7 +822,9 @@ export default function LogoMakerClient() {
                     <button
                       type="button"
                       disabled={disabled}
-                      onClick={() => void handleStartCheckout(pkg.id as Exclude<LogoPackageId, "free">)}
+                      onClick={() =>
+                        void handleStartCheckout(pkg.id as Exclude<LogoPackageId, "free">)
+                      }
                       style={{
                         ...styles.primaryBtnFull,
                         opacity: disabled ? 0.45 : 1,
@@ -766,15 +832,216 @@ export default function LogoMakerClient() {
                       }}
                     >
                       {!paidCheckoutEnabled
-                        ? `Checkout Unavailable (${pkg.priceUsdLabel})`
+                        ? `Stripe Checkout Unavailable (${pkg.priceUsdLabel} USD)`
                         : databaseConfigured && !authenticated
                           ? "Sign In to Buy"
-                          : `Buy ${pkg.name} — ${pkg.priceUsdLabel}`}
+                          : `Pay with Stripe — ${pkg.priceUsdLabel} USD`}
                     </button>
                   )}
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        {/* Separate INR Option: Personal FamPay UPI QR */}
+        <section id="fampay-upi-checkout" style={styles.panel}>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, marginBottom: 14 }}>
+            <div>
+              <h2 style={styles.h2}>Separate INR Payment Option — Personal FamPay UPI QR</h2>
+              <p style={{ margin: 0, fontSize: 13.5, color: "#a39bb7", lineHeight: 1.55 }}>
+                Independent INR manual payment option kept completely separate from Stripe USD
+                orders. Because personal FamPay accounts do not offer an official merchant API or
+                webhook, submitted references remain <strong>Pending</strong> and grant{" "}
+                <strong>0 automatic credits</strong>.
+              </p>
+            </div>
+            <div style={styles.statusBanner}>
+              Status Rule: Manual Pending Only · No Automatic Activation
+            </div>
+          </div>
+
+          <div
+            style={{
+              background: "#110d1e",
+              border: "1px solid #302741",
+              borderRadius: 16,
+              padding: 18,
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: 20,
+              alignItems: "start",
+            }}
+          >
+            {/* Unmodified Original FamPay QR Column */}
+            <div style={{ display: "grid", gap: 10, justifyItems: "center", textAlign: "center" }}>
+              <div
+                style={{
+                  background: "#090710",
+                  border: "1px solid #302741",
+                  borderRadius: 12,
+                  padding: 12,
+                }}
+              >
+                <img
+                  src={FAMPAY_UPI_CONFIG.qrImagePath}
+                  alt="Supplied personal FamPay UPI QR code"
+                  style={{
+                    width: 240,
+                    maxWidth: "100%",
+                    height: "auto",
+                    display: "block",
+                    objectFit: "contain",
+                  }}
+                />
+              </div>
+              <div style={{ fontSize: 12.5, color: "#ded6f0" }}>
+                Verified UPI ID: <strong>{FAMPAY_UPI_CONFIG.verifiedUpiId}</strong>
+              </div>
+              <button
+                type="button"
+                onClick={() => void handleCopyUpiId()}
+                style={styles.secondaryBtn}
+              >
+                {upiCopied
+                  ? "✓ UPI ID Copied"
+                  : `Copy UPI ID (${FAMPAY_UPI_CONFIG.verifiedUpiId})`}
+              </button>
+              <p style={{ margin: 0, fontSize: 11.5, color: "#fcd34d", lineHeight: 1.5, maxWidth: 300 }}>
+                {FAMPAY_UPI_CONFIG.qrPolarityWarning}
+              </p>
+            </div>
+
+            {/* Standalone INR Package Details + Pending Reference Submission Form */}
+            <form onSubmit={handleSubmitUpiReference} style={{ display: "grid", gap: 12 }}>
+              <div>
+                <h3 style={{ margin: "0 0 6px", fontSize: 16 }}>
+                  Scan &amp; Pay with Supported UPI App (Pending Verification)
+                </h3>
+                <p style={{ margin: 0, fontSize: 12.5, color: "#a39bb7", lineHeight: 1.55 }}>
+                  1. Pick a standalone INR package below. 2. Open Google Pay, PhonePe, Paytm, BHIM,
+                  or FamApp and scan the QR (or paste <code>{FAMPAY_UPI_CONFIG.verifiedUpiId}</code>
+                  ). 3. Submit your Order ID and UTR reference.{" "}
+                  {!databaseConfigured && (
+                    <strong style={{ color: "#fda4af" }}>
+                      Note: Supabase database is not connected, so submissions are NOT permanently
+                      stored and paid credits remain disabled.
+                    </strong>
+                  )}
+                </p>
+              </div>
+
+              <div style={styles.fieldGroup}>
+                <label htmlFor="upi-pkg-select" style={styles.label}>
+                  Standalone INR Package (Separate From Stripe USD)
+                </label>
+                <select
+                  id="upi-pkg-select"
+                  value={selectedInrPkg}
+                  onChange={(e) =>
+                    setSelectedInrPkg(e.target.value as Exclude<LogoPackageId, "free">)
+                  }
+                  style={styles.input}
+                >
+                  {fampayPackages.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name} — Exact INR: {p.priceInrLabel} ({p.intendedCredits} credits after
+                      verification)
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div
+                style={{
+                  background: "rgba(166,107,255,0.12)",
+                  border: "1px solid rgba(166,107,255,0.35)",
+                  borderRadius: 10,
+                  padding: "10px 12px",
+                  fontSize: 13.5,
+                  color: "#f5f1ff",
+                }}
+              >
+                Exact INR Amount:{" "}
+                <strong>
+                  {(fampayPackages.find((p) => p.id === selectedInrPkg) || fampayPackages[0]).priceInrLabel}{" "}
+                  INR
+                </strong>{" "}
+                <span style={{ color: "#a39bb7", fontSize: 12 }}>
+                  · Status stays Pending (automatic verification unavailable)
+                </span>
+              </div>
+
+              <div style={styles.twoCol}>
+                <div style={styles.fieldGroup}>
+                  <label htmlFor="upi-order-id" style={styles.label}>
+                    Order ID *
+                  </label>
+                  <input
+                    id="upi-order-id"
+                    type="text"
+                    required
+                    maxLength={40}
+                    value={upiOrderId}
+                    onChange={(e) => setUpiOrderId(e.target.value)}
+                    placeholder="GYT-UPI-1001"
+                    style={styles.input}
+                  />
+                </div>
+
+                <div style={styles.fieldGroup}>
+                  <label htmlFor="upi-utr-ref" style={styles.label}>
+                    Payment Reference / UTR *
+                  </label>
+                  <input
+                    id="upi-utr-ref"
+                    type="text"
+                    required
+                    maxLength={35}
+                    value={upiUtr}
+                    onChange={(e) => setUpiUtr(e.target.value)}
+                    placeholder="12-digit UPI Ref / UTR"
+                    style={styles.input}
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={upiSubmitting}
+                style={{
+                  ...styles.secondaryBtn,
+                  borderColor: "#a66bff",
+                }}
+              >
+                {upiSubmitting
+                  ? "Submitting Reference..."
+                  : "Submit Payment Reference (Status: Pending)"}
+              </button>
+
+              {upiPendingNotice && (
+                <div
+                  role="status"
+                  style={{
+                    fontSize: 12.5,
+                    padding: "10px 12px",
+                    borderRadius: 10,
+                    border:
+                      upiPendingNotice.status === "error"
+                        ? "1px solid rgba(244,63,94,0.4)"
+                        : "1px solid rgba(245,158,11,0.4)",
+                    background:
+                      upiPendingNotice.status === "error"
+                        ? "rgba(244,63,94,0.12)"
+                        : "rgba(245,158,11,0.12)",
+                    color: upiPendingNotice.status === "error" ? "#fda4af" : "#fcd34d",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {upiPendingNotice.text}
+                </div>
+              )}
+            </form>
           </div>
         </section>
 
@@ -808,7 +1075,10 @@ export default function LogoMakerClient() {
                   {purchases.map((tx) => (
                     <tr key={tx.id}>
                       <td>{tx.packageName}</td>
-                      <td>${(tx.amountCents / 100).toFixed(2)} {tx.currency}</td>
+                      <td>
+                        {tx.currency === "INR" ? "₹" : "$"}
+                        {(tx.amountCents / 100).toFixed(tx.currency === "INR" ? 0 : 2)} {tx.currency}
+                      </td>
                       <td>+{tx.creditsGranted}</td>
                       <td style={{ textTransform: "capitalize" }}>{tx.status}</td>
                       <td>{new Date(tx.createdAt).toLocaleDateString()}</td>

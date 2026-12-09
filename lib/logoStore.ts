@@ -17,7 +17,7 @@ export type PurchaseRecord = {
   packageId: Exclude<LogoPackageId, "free">;
   packageName: string;
   amountCents: number;
-  currency: "USD";
+  currency: "USD" | "INR";
   creditsGranted: number;
   status: "pending" | "paid" | "failed";
   providerTransactionId: string | null;
@@ -166,7 +166,7 @@ export async function getEntitlementSnapshot(request: Request): Promise<{
       packageName:
         LOGO_PACKAGES[row.package_id as LogoPackageId]?.name || row.package_id,
       amountCents: row.amount_cents,
-      currency: "USD",
+      currency: row.currency === "INR" ? "INR" : "USD",
       creditsGranted: row.credits_granted,
       status: row.status as "pending" | "paid" | "failed",
       providerTransactionId: row.provider_transaction_id,

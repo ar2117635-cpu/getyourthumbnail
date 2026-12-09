@@ -20,6 +20,60 @@ export type LogoPackageConfig = {
   badge?: string;
 };
 
+export type FamPayInrPackage = {
+  id: Exclude<LogoPackageId, "free">;
+  name: string;
+  priceInr: number;
+  priceInrLabel: string;
+  intendedCredits: number;
+  summary: string;
+};
+
+/**
+ * Standalone INR package options for personal FamPay UPI QR (kept separate from USD Stripe tiers).
+ * Automatic verification is unavailable; paid activation stays disabled until independently verified.
+ */
+export const FAMPAY_INR_PACKAGES: FamPayInrPackage[] = [
+  {
+    id: "starter",
+    name: "STARTER (INR)",
+    priceInr: 99,
+    priceInrLabel: "₹99",
+    intendedCredits: 3,
+    summary: "3 logo concepts · Standard resolution (Pending verification)",
+  },
+  {
+    id: "creator",
+    name: "CREATOR (INR)",
+    priceInr: 199,
+    priceInrLabel: "₹199",
+    intendedCredits: 10,
+    summary: "10 logo concepts · Commercial terms (Pending verification)",
+  },
+  {
+    id: "business_pro",
+    name: "BUSINESS PRO (INR)",
+    priceInr: 399,
+    priceInrLabel: "₹399",
+    intendedCredits: 25,
+    summary: "25 logo concepts · High-res PNG + variations (Pending verification)",
+  },
+];
+
+/**
+ * Personal FamPay UPI QR configuration.
+ * QR image is stored bit-for-bit unmodified at /payments/fampay-qr.jpg.
+ * UPI ID independently decoded from that QR using jsQR + ZXing.
+ */
+export const FAMPAY_UPI_CONFIG = {
+  providerLabel: "Personal FamPay UPI QR",
+  qrImagePath: "/payments/fampay-qr.jpg",
+  verifiedUpiId: "anmol252007@fam",
+  automaticVerificationAvailable: false,
+  qrPolarityWarning:
+    "Dual-polarity QR apps (Google Pay, PhonePe, Paytm, FamApp) scan this dark-theme QR as upi://pay?pa=anmol252007@fam, whereas strict dark-on-light-only scanners can fail. If your app cannot scan it, copy the verified UPI ID instead.",
+} as const;
+
 export const LOGO_PACKAGES: Record<LogoPackageId, LogoPackageConfig> = {
   free: {
     id: "free",
@@ -46,8 +100,8 @@ export const LOGO_PACKAGES: Record<LogoPackageId, LogoPackageConfig> = {
   starter: {
     id: "starter",
     name: "STARTER",
-    priceUsdLabel: "$2.99",
-    priceCents: 299,
+    priceUsdLabel: "$0.99",
+    priceCents: 99,
     currency: "USD",
     credits: 3,
     isFree: false,
@@ -64,12 +118,13 @@ export const LOGO_PACKAGES: Record<LogoPackageId, LogoPackageConfig> = {
       "3 downloads",
       "Standard resolution",
     ],
+    badge: "Introductory Pricing",
   },
   creator: {
     id: "creator",
     name: "CREATOR",
-    priceUsdLabel: "$6.99",
-    priceCents: 699,
+    priceUsdLabel: "$1.99",
+    priceCents: 199,
     currency: "USD",
     credits: 10,
     isFree: false,
@@ -89,13 +144,13 @@ export const LOGO_PACKAGES: Record<LogoPackageId, LogoPackageConfig> = {
       "2 additional variations",
       "Commercial-use terms displayed clearly",
     ],
-    badge: "Most Popular",
+    badge: "Most Popular · Intro",
   },
   business_pro: {
     id: "business_pro",
     name: "BUSINESS PRO",
-    priceUsdLabel: "$14.99",
-    priceCents: 1499,
+    priceUsdLabel: "$3.99",
+    priceCents: 399,
     currency: "USD",
     credits: 25,
     isFree: false,
@@ -116,6 +171,7 @@ export const LOGO_PACKAGES: Record<LogoPackageId, LogoPackageConfig> = {
       "Transparent background, only if supported",
       "Commercial-use terms displayed clearly",
     ],
+    badge: "Introductory Pricing",
   },
 };
 
